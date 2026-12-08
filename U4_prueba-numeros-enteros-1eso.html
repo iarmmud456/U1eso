@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prueba de Números enteros 1.º ESO</title>
+<meta name="claude:search" content="Prueba interactiva de Matemáticas de 1.º ESO sobre números enteros: positivos y negativos, ordenación, valor absoluto, opuesto, sumas, restas, productos, divisiones, operaciones combinadas, potencias y raíces. Treinta cuestiones con pistas de Chip, nota sobre 10 e informe en PDF. Colores cálidos y amarillos.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6dc;--card:#fff;--ink:#1d2a5b;--soft:#5a668f;--ok:#1f9e89;--hi:#ffc93c;--bad:#e5533d;--line:#e8dcb5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a36;--card:#1e2650;--ink:#f4f1e6;--soft:#aab3da;--line:#34407a;--ok:#46d1bb}}
+:root[data-theme="dark"]{--bg:#141a36;--card:#1e2650;--ink:#f4f1e6;--soft:#aab3da;--line:#34407a;--ok:#46d1bb}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Fredoka,"Trebuchet MS",system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:clamp(26px,6vw,38px);line-height:1.1;margin:0 0 6px;font-weight:600}
+.sub{color:var(--soft);margin:0 0 16px}
+.name{display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+input{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-width:0}
+input:focus,button:focus-visible,summary:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;padding:4px 2px 14px}
+.tab{flex:0 0 auto;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 12px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.tab[aria-selected=true]{background:var(--hi);color:#1d2a5b}
+.tab.done{border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+details{background:var(--card);border:2px dashed var(--hi);border-radius:14px;padding:10px 14px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0}
+.q{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.q input{width:130px}
+.q .t{flex:1 1 100%}
+button.go{font:inherit;font-weight:600;background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:9px 16px;cursor:pointer}
+.msg{font-weight:600}.good{color:var(--ok)}.wrong{color:var(--bad)}
+.big{font-size:56px;font-weight:600;line-height:1}
+.row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;margin-top:8px}
+sup{font-size:.7em}
+.crit{padding:8px 0;border-bottom:1px solid var(--line)}.crit small{color:var(--soft);display:block}h2{font-size:20px;margin:18px 0 6px}.bar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--ok)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{display:flex;gap:6px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:6px 12px;cursor:pointer;background:var(--card)}.q .opts input{width:auto;accent-color:var(--ok)}
+@media print{body{background:#fff;color:#000}main>.sub,.tabs,.go,#pm,.pbar,#pn,#av,.hb{display:none!important}.card{break-inside:avoid;border-color:#999}main{max-width:none}}
+.opts input[type=radio]{width:auto;min-width:0;padding:0;accent-color:var(--ok)}
+textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px;word-break:break-all}
+.gr{flex:1 1 100%}.gr svg{display:block}.gt{fill:var(--ink);font:12px Fredoka,"Trebuchet MS",sans-serif}.gl{stroke:var(--line);stroke-width:1}.gs{fill:var(--hi);stroke:var(--ink);stroke-width:2}.gc{fill:var(--card);stroke:var(--ink);stroke-width:2}.gp{fill:var(--ok);stroke:var(--ink);stroke-width:1}
+.avbar{display:flex;gap:10px;align-items:center;background:var(--bg);padding:6px 0;margin-bottom:6px}.bub{flex:1;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:8px 12px;font-size:15px;line-height:1.35}.hint{background:var(--card);border:2px dashed var(--hi);border-radius:12px;padding:6px 10px;font-size:15px}.avh{fill:var(--hi);stroke:var(--ink);stroke-width:2.5}.av1{fill:var(--ink)}.av2{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}.av3{fill:var(--ink);stroke:var(--ink);stroke-width:2}.hb{background:var(--hi)!important;color:#1d2a5b!important}
+.hintc{display:flex;gap:10px;align-items:center}.hav svg{width:46px;height:auto;display:block}
+@keyframes pop{0%{transform:scale(.6) rotate(-8deg)}60%{transform:scale(1.15) rotate(6deg)}100%{transform:none}}.hav.pop svg{animation:pop .45s ease-out}@media(prefers-reduced-motion:reduce){.hav.pop svg{animation:none}}
+
+body{transition:background .4s;border-top:10px solid var(--hi)}
+.card{box-shadow:0 4px 0 var(--line)}
+.tab::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--hi);border:1.5px solid var(--ink);margin-right:6px}
+.ban{display:flex;gap:12px;align-items:center;background:var(--hi);color:#1d2a5b;border-radius:16px;padding:10px 16px;margin-bottom:14px;font-size:22px;font-weight:600;border:2px solid var(--ink)}
+.ban span{font-size:34px;line-height:1}.ban small{display:block;font-size:13px;font-weight:500;opacity:.8}
+.rhero{display:flex;flex-wrap:wrap;align-items:center;gap:14px;border-radius:18px;padding:16px;color:#1d2a5b;border:2px solid #1d2a5b;background:linear-gradient(120deg,#ff7eb6,#ffc93c 40%,#6fd68a 70%,#5bb8ff)}
+.rav svg{width:100px;height:auto;display:block}
+.rtx{flex:1 1 180px;min-width:0}.rk{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}.rn{font-size:26px;font-weight:600;line-height:1.15;word-break:break-word}.rc{font-size:14px}.rs{font-size:22px;margin-top:4px}
+.rg{margin-left:auto;text-align:center;background:#fff;color:#1d2a5b;border:3px solid #1d2a5b;border-radius:50%;width:124px;height:124px;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.1}
+.rg .big{font-size:42px}.rg b{font-size:13px}
+.rmsg{margin:14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.chip{flex:1 1 90px;border-radius:14px;padding:8px 10px;font-weight:600;color:#1d2a5b;text-align:center;font-size:13px;border:2px solid #1d2a5b}.chip b{display:block;font-size:24px;line-height:1.1}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.bc{border:2px solid var(--line);border-left:10px solid var(--c);border-radius:14px;padding:10px 12px;background:var(--card)}
+.bc .row{border:0;padding:0;align-items:center}.pill{background:var(--c);color:#1d2a5b;border-radius:999px;padding:2px 12px;font-weight:600;white-space:nowrap}.bc small{color:var(--soft);display:block;margin-top:4px;font-size:12px;line-height:1.3}
+.bh{color:#1d2a5b;border-radius:10px;padding:4px 12px;margin:14px 0 4px}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{border-top:0}.ban{display:none}}
+.pr{display:none}@media print{.pr{display:block}.prog{display:none}}
+.prog{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:6px 0 8px;margin-bottom:8px}.prog .row{border:0;padding:0 0 4px;font-weight:600;font-size:15px}.prog .trk{height:18px;border-radius:999px;background:var(--line);border:2px solid var(--ink);overflow:hidden}.prog .trk i{display:block;height:100%;min-width:0;background:linear-gradient(90deg,var(--hi),var(--ok));border-radius:999px;transition:width .5s ease}@media(prefers-reduced-motion:reduce){.prog .trk i{transition:none}}</style>
+</head>
+<body>
+<main>
+<h1>Prueba de Números enteros</h1>
+<p class="sub"><b>Matemáticas · 1.º ESO</b>. 30 cuestiones (8 de ellas para elegir la respuesta correcta). Escribe solo el número, con el signo − si es negativo y sin puntos ni espacios (por ejemplo, −15 o 24). Los números cambian cada vez que empiezas de nuevo.</p>
+<div class="name"><label for="nm">Tu nombre:</label><input id="nm" placeholder="Nombre y apellidos" autocomplete="name"><label for="cs">Curso:</label><input id="cs" placeholder="p. ej. 1.º ESO B" size="12"></div>
+<div class="name pbar"><button class="go" onclick="svOpen()">Guardar mi progreso</button><button class="go" onclick="ldOpen()">Continuar con un código</button></div><div id="av" class="avbar" aria-live="polite"><div id="ava"></div><div class="bub"><span id="avt"></span><div><button class="go" onclick="speak(PRES,this)">🔊 Escuchar la presentación</button> <label for="vz" style="font-size:14px">Voz:</label> <select id="vz" onchange="setVz(this.value)" aria-label="Elegir voz" style="font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:4px 8px;max-width:210px"></select></div></div></div>
+<div id="pn"></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="view"></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const MR=Math.random.bind(Math);let rnd=MR,seed=0;const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const R=(a,b)=>Math.floor(rnd()*(b-a+1))+a,P=a=>a[R(0,a.length-1)],f=n=>n.toLocaleString('es-ES'),S=(b,e)=>`${b}<sup>${e}</sup>`;
+const sh=a=>[...a].sort(()=>rnd()-.5);
+const ans=q=>q.s!=null?q.s:String(q.a);
+const z=n=>n<0?'−'+(-n):''+n,nz=(a,b)=>{let x=0;while(!x)x=R(a,b);return x},pn=n=>n<0?'−'+(-n):'+'+n,nzs=()=>R(2,9)*P([-1,1]);
+const SV=(w,h,i)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Ilustración" style="max-width:${w}px;width:100%;height:auto">${i}</svg>`;
+const tx_=(x,y,t,s,b)=>`<text class="gt" x="${x}" y="${y}" text-anchor="middle" style="font-size:${s||14}px;${b?'font-weight:700':''}">${t}</text>`;
+const recta=p=>{let s='<line x1="8" y1="40" x2="312" y2="40" style="stroke:var(--ink);stroke-width:2"/>';for(let n=-8;n<=8;n++){const x=16+(n+8)*18;s+=`<line x1="${x}" y1="${n?35:32}" x2="${x}" y2="${n?45:48}" style="stroke:var(--ink);stroke-width:1.5"/>`;if(n!=p)s+=tx_(x,64,z(n),10)}const x=16+(p+8)*18;return SV(320,76,s+`<circle class="gs" cx="${x}" cy="40" r="6"/>`+tx_(x,22,'A',14,1))};
+const opt=(c,w)=>{c=String(c);let u=[...new Set(w.map(String))].filter(x=>x!=c);const n=+c.replace('−','-');if(c!==''&&!isNaN(n))for(const k of [1,-1,2,-2,10,-10,3,-3]){if(u.length>=3)break;const v=z(n+k);if(v!=c&&!u.includes(v))u.push(v)}return[c,...sh(u).slice(0,3)]};
+const TXQ=(t,s,w,hh,g)=>({t,tx:1,s,a:0,mc:1,o:opt(s,w),hh,g});
+const N=(t,a,hh,x)=>({t,a,s:z(a),hh,...x});
+const MQ=(t,a,hh)=>({t,a,s:z(a),mc:1,hh});
+const B=[
+{n:'Números positivos y negativos',e:'🌡️',T:[[
+()=>{const t=-R(2,9),u=R(t*-1+2,16);return N(`A las 8:00 la temperatura era de ${z(t)} °C y a mediodía ha subido ${u} grados. ¿Cuál es la temperatura a mediodía (en °C)?`,t+u,'Parte de la temperatura inicial y sube hacia la derecha en la recta numérica tantas unidades como grados.')},
+()=>{const t=R(1,6),u=R(t+2,12);return N(`A las 20:00 la temperatura era de ${t} °C y durante la noche ha bajado ${u} grados. ¿Cuál es la temperatura final (en °C)?`,t-u,'Bajar es restar. Si el resultado pasa de 0, será un número negativo.')}],
+[()=>{const x=R(12,95);return TXQ(`¿Qué número entero expresa «un submarino a ${x} metros bajo el nivel del mar»?`,z(-x),[''+x,'0',z(-x-10)],'Por debajo del nivel del mar (o de cero) se usan números negativos.')},
+()=>{const d=R(15,80);return TXQ(`Marta debe ${d} euros a una amiga. ¿Qué número entero representa su situación?`,z(-d),[''+d,'0',''+(d+5)],'Una deuda se expresa con un número negativo.')},
+()=>{const p=R(2,4);return TXQ(`¿Qué número entero indica la planta «sótano ${p}» de un edificio?`,z(-p),[''+p,'0',z(-p-1)],'Las plantas por debajo de la calle (planta 0) son negativas.')}]
+,[()=>{const s=R(40,150),p=s+R(20,90);return N(`Una cuenta bancaria tiene ${s} euros y se paga un recibo de ${p} euros. ¿Cuál es el saldo de la cuenta (en euros)?`,s-p,'Resta lo que se paga al dinero que hay. Si pagas más de lo que tienes, el saldo es negativo.')},
+()=>{const p=R(2,4),u=p+R(2,6);return N(`Un ascensor está en el sótano ${p} (planta ${z(-p)}) y sube ${u} plantas. ¿En qué planta se detiene?`,-p+u,'Cuenta desde la planta negativa hacia arriba, pasando por la planta 0.')}]
+,[()=>{const a=R(2,9),b=R(2,9);return N(`En un día de invierno la mínima fue de ${z(-a)} °C y la máxima de ${b} °C. ¿Cuántos grados de diferencia hay entre ambas (en °C)?`,a+b,'La diferencia es la distancia entre los dos valores en la recta numérica: si tienen signos distintos, suma sus valores absolutos.')},
+()=>{const a=R(10,40),b=a+R(5,30);return N(`Un submarino está a ${a} m bajo el nivel del mar (${z(-a)} m) y otro a ${b} m (${z(-b)} m). ¿Cuántos metros los separan?`,b-a,'Los dos están por debajo de 0: la distancia entre ellos es la diferencia de sus valores absolutos.')}]]},
+{n:'El conjunto de los enteros',e:'📏',T:[[
+()=>{const L=[];while(L.length<4){const v=R(-15,15);if(!L.includes(v))L.push(v)}const mn=Math.min(...L),mx=Math.max(...L),m=P([0,1]);return TXQ(m?'¿Cuál de estos números es el mayor?':'¿Cuál de estos números es el menor?',z(m?mx:mn),L.filter(v=>v!=(m?mx:mn)).map(z),'Cualquier negativo es menor que cualquier positivo. Entre dos negativos es menor el que tiene mayor valor absoluto.')}],
+[()=>{const a=R(2,15),b=R(2,15);return N(`Calcula |${z(-a)}| + |${b}|.`,a+b,'El valor absoluto es la distancia a 0: nunca es negativo. Calcula cada uno y suma.')},
+()=>{const a=R(2,15),b=R(2,15);return N(`Calcula |${z(-a)}| − |${z(-b)}|.`,a-b,'Calcula cada valor absoluto primero (distancia a 0) y después resta.')}],
+[()=>{const a=R(2,9),b=R(2,9);return N(`¿Cuántos números enteros hay entre ${z(-a)} y ${b}, sin contar esos dos?`,a+b-1,'Cuenta los negativos, el 0 y los positivos que quedan entre los dos números.')},
+()=>{const a=R(2,20),b=R(2,20);return N(`Calcula el opuesto de ${z(-a)} más el valor absoluto de ${z(-b)}.`,a+b,'El opuesto de un número cambia su signo. El valor absoluto quita el signo.')}],
+[()=>{const p=nz(-7,7);return N('¿Qué número entero representa el punto A en la recta numérica?',p,'A la derecha del 0 están los positivos y a la izquierda los negativos. Cuenta las marcas desde el 0.',{g:recta(p),alt:'Recta numérica con el punto A'})},
+()=>{const p=nz(-7,7);return N('¿Cuál es el opuesto del número que representa el punto A en la recta numérica?',-p,'Primero lee el número del punto A y después cámbiale el signo.',{g:recta(p),alt:'Recta numérica con el punto A'})}]
+,[()=>{const a=R(2,9);return N(`¿Qué número entero es el anterior a ${z(-a)}?`,-a-1,'El anterior es el que está una unidad a la izquierda en la recta numérica.')},
+()=>{const a=R(3,9);return N(`¿Qué número entero es el siguiente a ${z(-a)}?`,-a+1,'El siguiente es el que está una unidad a la derecha en la recta numérica.')}]
+,[()=>{const a=R(2,15);let b=R(2,15);while(b==a)b=R(2,15);const m=-a<-b?'menor':'mayor';return TXQ(`Compara los números ${z(-a)} y ${z(-b)}. ¿Cuál es la afirmación correcta?`,`${z(-a)} es ${m} que ${z(-b)}`,[`${z(-a)} es ${m=='menor'?'mayor':'menor'} que ${z(-b)}`,`${z(-a)} es igual a ${z(-b)}`,'No se pueden comparar'],'Entre dos negativos es mayor el que está más cerca de 0, es decir, el de menor valor absoluto.')}]]},
+{n:'Sumas y restas de números enteros',e:'➕',T:[[
+()=>{const t=[nz(-15,15),nz(-15,15),nz(-15,15),nz(-15,15)];return N(`Calcula: ${z(t[0])}${t.slice(1).map(v=>v<0?' − '+(-v):' + '+v).join('')}`,t.reduce((s,x)=>s+x,0),'Suma por un lado los positivos, por otro los negativos y combina los dos resultados.')},
+()=>{const a=R(3,12),b=R(3,12),c=R(3,12);return N(`Calcula: ${a} − ${b} − ${c}`,a-b-c,'Restar es ir hacia la izquierda en la recta. Puedes sumar b y c y restarlo después.')}],
+[()=>{const x=nz(-12,12),y=nz(-12,12),w=nz(-12,12);return N(`Calcula: (${pn(x)}) + (${pn(y)}) − (${pn(w)})`,x+y-w,'Quita los paréntesis: delante de + el signo no cambia, delante de − el signo cambia.')},
+()=>{const x=nz(-12,12),y=nz(-12,12),w=nz(-12,12);return N(`Calcula: ${z(x)} − (${pn(y)}) + (${pn(w)})`,x-y+w,'Restar un número es sumar su opuesto: −(+a) = −a y −(−a) = +a.')}],
+[()=>{const x=nz(-14,14),y=nz(-14,14);return MQ(`¿Cuál es el resultado de ${z(x)} − (${pn(y)})?`,x-y,'Restar un número es lo mismo que sumar su opuesto.')},
+()=>{const x=nz(-14,14),y=nz(-14,14);return MQ(`¿Cuál es el resultado de ${z(x)} + (${pn(y)})?`,x+y,'Si el signo del paréntesis es +, se quita el paréntesis sin cambiar el signo.')}],
+[()=>{const x=R(5,30),y=R(5,30),w=R(5,30);return N(`Un buceador está a ${x} m de profundidad (${z(-x)} m). Sube ${y} m y después baja ${w} m. ¿En qué posición queda (en m)?`,-x+y-w,'Subir suma, bajar resta. Empieza en un número negativo.')},
+()=>{const a=R(2,12),b=R(2,12);return N(`¿Qué número hay que sumar a ${z(-a)} para obtener ${b}?`,a+b,'Hay que recorrer la distancia que separa −a de b en la recta.')}]
+,[()=>{const x=nz(-12,12),y=R(2,12),w=R(2,12);return N(`Calcula: ${z(x)} − (${z(-y)}) − ${w}`,x+y-w,'Restar un negativo es sumar su opuesto: −(−y) = +y. Después resta el último número.')},
+()=>{const x=R(2,12),y=R(2,12),w=R(2,12);return N(`Calcula: ${z(-x)} − (${z(-y)}) + (${z(-w)})`,-x+y-w,'Quita los paréntesis: −(−y) = +y y +(−w) = −w. Después suma y resta.')}]
+,[()=>{const a=R(10,60),b=R(20,90),c=R(20,90);return N(`Una tienda tiene un saldo de ${z(-a)} euros. Ingresa ${b} euros y después paga ${c} euros. ¿Cuál es su saldo final (en euros)?`,-a+b-c,'Ingresar suma y pagar resta. Empieza con un saldo negativo.')}]]},
+{n:'Producto y división de números enteros',e:'✖️',T:[[
+()=>{const x=nzs(),y=nzs();return N(`Calcula: (${z(x)}) · (${z(y)})`,x*y,'Regla de los signos: signos iguales dan +, signos distintos dan −. Multiplica los valores absolutos.')},
+()=>{const x=R(2,5)*P([-1,1]),y=R(2,5)*P([-1,1]),w=R(2,5)*P([-1,1]);return N(`Calcula: (${z(x)}) · (${z(y)}) · (${z(w)})`,x*y*w,'Multiplica de dos en dos aplicando la regla de los signos.')}],
+[()=>{const q=nzs(),d=nzs();return N(`Calcula: (${z(q*d)}) : (${z(d)})`,q,'La división sigue la misma regla de los signos que el producto.')},
+()=>{const q=nzs(),d=nzs();return N(`¿Qué número multiplicado por ${z(d)} da ${z(q*d)}?`,q,'Divide el resultado entre el factor conocido, cuidando los signos.')}],
+[()=>{const k=R(4,5),F=Array.from({length:k},()=>R(2,9)*P([-1,1])),neg=F.filter(v=>v<0).length,s=neg%2?'Negativo':'Positivo';return TXQ(`¿Qué signo tiene el resultado de ${F.map(v=>`(${z(v)})`).join(' · ')}?`,s,[s=='Negativo'?'Positivo':'Negativo','Cero','No se puede saber'],'Cuenta los factores negativos: si hay un número par el resultado es positivo, y si es impar, negativo.')}]
+,[()=>{const y=nzs(),d=nzs(),q=nz(-6,6),x=d*q;return N(`Calcula: (${z(x)}) · (${z(y)}) : (${z(d)})`,q*y,'Resuelve de izquierda a derecha aplicando la regla de los signos en cada operación.')}]
+,[()=>{const a=R(2,9),b=R(2,9);return N(`Un submarino desciende ${a} metros cada minuto durante ${b} minutos. ¿Cuál es la variación de su posición (en m)?`,-a*b,'Descender es moverse en sentido negativo: multiplica y pon el signo negativo.')},
+()=>{const a=R(2,6),b=R(2,9);return N(`La temperatura baja ${a} grados cada hora durante ${b} horas. ¿Cuál es la variación total de la temperatura (en °C)?`,-a*b,'Bajar es un cambio negativo: multiplica los grados por las horas y pon el signo negativo.')}]]},
+{n:'Operaciones combinadas',e:'🧠',T:[[
+()=>{const a=nz(-15,15),b=R(2,6),c=nz(-6,6);return N(`Calcula: ${z(a)} + ${b} · (${z(c)})`,a+b*c,'Primero se hacen las multiplicaciones y divisiones, y después las sumas y restas.')},
+()=>{const a=R(3,20),b=R(2,6),c=nz(-6,6);return N(`Calcula: ${a} − ${b} · (${z(c)})`,a-b*c,'Haz primero el producto. Después, restar un número negativo es sumar su opuesto.')}],
+[()=>{const a=nz(-9,9),b=nz(-9,9),c=R(3,9),d=R(1,8);return N(`Calcula: (${z(a)} + (${z(b)})) · (${c} − ${d})`,(a+b)*(c-d),'Resuelve primero cada paréntesis y después multiplica los resultados.')},
+()=>{const b=R(1,20),c=nzs(),k=nz(-9,9),a=b+c*k;return N(`Calcula: (${z(a)} − ${b}) : (${z(c)})`,k,'Resuelve el paréntesis y después divide con la regla de los signos.')}],
+[()=>{const a=nz(-10,10),b=R(2,5),c=R(-6,6),d=R(1,8);return MQ(`¿Cuál es el resultado de ${z(a)} − ${b} · (${z(c)} − ${d})?`,a-b*(c-d),'Orden: paréntesis, producto y, por último, la resta.')}]
+,[()=>{const a=nz(-9,9),b=nz(-9,9),c=R(2,5),d=R(1,9);return N(`Calcula: (${z(a)} − (${z(b)})) · ${c} − ${d}`,(a-b)*c-d,'Resuelve primero el paréntesis (restar es sumar el opuesto), luego el producto y por último la resta.')}]
+,[()=>{const a=nz(-6,6),b=R(2,5),k=R(2,5),m=nz(-5,5);return MQ(`¿Cuál es el resultado de (${z(a)}) · ${b} + (${z(k*m)}) : ${k}?`,a*b+m,'Primero el producto y la división, de izquierda a derecha; después la suma.')}]]},
+{n:'Potencias y raíces de números enteros',e:'🔼',T:[[
+()=>{const a=R(2,5),e=R(2,4);return N(`Calcula ${S('('+z(-a)+')',e)}.`,(-a)**e,'Base negativa: si el exponente es par el resultado es positivo, y si es impar, negativo.')},
+()=>{const a=R(2,6);return N(`Calcula −${S(a,2)}.`,-(a*a),'La potencia se calcula antes que el signo −: el exponente solo afecta al número, no al signo.')},
+()=>{const a=R(2,4),b=R(2,6);return N(`Calcula ${S('('+z(-a)+')',3)} + ${S(b,2)}.`,(-a)**3+b*b,'Calcula cada potencia por separado teniendo en cuenta el signo y suma.')}],
+[()=>{const bs=sh([2,3,4,5]);return TXQ('¿Cuál de estas potencias tiene un resultado negativo?',S('('+z(-bs[0])+')',P([3,5])==5&&bs[0]>3?3:3),[S('('+z(-bs[1])+')',P([2,4])),S(bs[2],3),S('('+z(-bs[3])+')',2)],'Una potencia de base negativa es negativa solo cuando el exponente es impar.')}],
+[()=>{const k=R(2,13),m=R(2,12);return N(`Calcula √${k*k} + √${m*m} (raíces positivas).`,k+m,'La raíz cuadrada de un cuadrado perfecto es el número que, al elevarlo al cuadrado, da el radicando.')},
+()=>{const k=R(3,12),b=R(2,4);return N(`Calcula √${k*k} − ${S('('+z(-b)+')',3)}.`,k+b**3,'Calcula la raíz y la potencia (con su signo) y después resta: restar un negativo es sumar.')},
+()=>{const k=R(3,13);return N(`¿Cuántos números enteros x cumplen que x<sup>2</sup> = ${k*k}?`,2,'Tanto un número positivo como su opuesto, al elevarlos al cuadrado, dan el mismo resultado.')}]
+,[()=>{const a=R(2,6),b=R(2,4);return N(`Calcula ${S('('+z(-a)+')',2)} − ${S('('+z(-b)+')',3)}.`,a*a+b**3,'Calcula cada potencia con su signo y después resta: restar un número negativo es sumar su opuesto.')},
+()=>{const n=R(10,99);return N(`Calcula ${S('(−1)',n)}.`,n%2?-1:1,'Una base negativa con exponente par da resultado positivo, y con exponente impar, negativo.')}]]}
+];
+const TIP='Números enteros: positivos (+), negativos (−) y el 0. Se usan para temperaturas, deudas, plantas bajo cero, altitudes... En la recta numérica, a la derecha crece y a la izquierda decrece: todo negativo es menor que 0 y que cualquier positivo. Valor absoluto |a|: distancia de a al 0 (nunca es negativo). Opuesto de a: el número −a (mismo valor absoluto, signo contrario). Sumas y restas: restar es sumar el opuesto, −(+a) = −a y −(−a) = +a. Producto y división: signos iguales dan +, signos distintos dan −. Operaciones combinadas: paréntesis, potencias y raíces, productos y divisiones (de izquierda a derecha) y, al final, sumas y restas. Potencias: base positiva siempre da positivo; base negativa da + si el exponente es par y − si es impar. Raíz cuadrada: solo tiene sentido en positivos y 0; √25 = 5, aunque x<sup>2</sup> = 25 tiene dos soluciones, 5 y −5.';
+const mkO=q=>{if(q.o)return sh(q.o);const a=q.a,c=[-a,a+1,a-1,a+2,a-2,a+10,a-10,a+3,a-3,a+5,a+100].filter(v=>v!=a).map(z);return sh([ans(q),...sh([...new Set(c)]).slice(0,3)])};
+const O=(q,i)=>`<div class="opts" role="radiogroup" aria-label="Opciones ${i+1}">`+q.o.map(v=>`<label><input type="radio" name="o${i}" value="${v}" ${q.pts!==null||q.bad.includes(v)?'disabled':''}${q.pts!==null&&q.pts>0&&v==ans(q)?' checked':''}><span>${v}</span></label>`).join('')+'</div>';
+let St,cur=0,mode=null,lc=0,FQ=[];
+const off=i=>St.slice(0,i).reduce((s,b)=>s+b.length,0);
+function gen0(sd){seed=sd;rnd=mul(sd);St=B.map(b=>b.T.map(pool=>{const q=P(pool)();return{...q,tries:0,pts:null,msg:'',bad:[],o:q.mc?mkO(q):null}}))}
+function gen(sd){gen0(sd);FQ=St.flat();FQ.forEach(q=>{q.h=q.hh||hintFor(q.t);q.hu=0})}
+function start(){AV=newAv();gen((MR()*4294967296)>>>0);cur=0;mode=null;draw();say(PRES,'cheer')}
+function draw(){theme(cur?7:0);
+document.getElementById('tabs').innerHTML=`<button style="--hi:${TH[0].h}" class="tab${FQ.every(q=>q.pts!==null)?' done':''}" role="tab" aria-selected="${cur==0}" onclick="cur=0;draw()">📝 La prueba</button><button style="--hi:${TH[7].h}" class="tab" role="tab" aria-selected="${cur==1}" onclick="cur=1;draw()">🏆 Mi nota</button>`;
+const v=document.getElementById('view');
+if(cur==1)return report(v);
+const nd=FQ.filter(q=>q.pts!==null).length;
+v.innerHTML=`<div class="ban"><span>📝</span><div><small>${nd} de ${FQ.length} cuestiones respondidas</small>Prueba de Números enteros</div></div><div class="prog" role="progressbar" aria-label="Progreso de la prueba" aria-valuemin="0" aria-valuemax="${FQ.length}" aria-valuenow="${nd}"><div class="row"><span>${nd==FQ.length?'🎉 ¡Prueba completada!':'🚀 Tu progreso'}</span><span>${nd} / ${FQ.length} · ${Math.round(nd/FQ.length*100)} %</span></div><div class="trk"><i style="width:${nd/FQ.length*100}%"></i></div></div><details open><summary>💡 Recuerda</summary><p>${TIP}</p></details>`+FQ.map((q,i)=>`<div class="card"><div class="q"><div class="t"><b>${i+1}.</b> ${q.t}</div>${q.g?`<div class="gr">${q.g}</div>`:''}
+${q.o?O(q,i):`<input id="i${i}" inputmode="text" autocomplete="off" aria-label="Respuesta ${i+1}" ${q.pts!==null?'disabled':''} onkeydown="if(event.key=='Enter')chk(${i})">`}<button class="go" onclick="chk(${i})" ${q.pts!==null?'disabled':''}>Comprobar</button><span class="msg ${q.pts===null?'wrong':'good'}">${q.msg}</span>${hb(q,i)}</div></div>`).join('')+
+`<div class="nav"><span></span><button class="go" onclick="cur=1;draw()">Ver mi nota</button></div>`}
+const pa=r=>{r=String(r).replace(/[−–—]/g,'-').replace(/\s+/g,'').replace(',','.');if(/^-?\d+\/-?\d+$/.test(r)){const[n,d]=r.split('/').map(Number);return d?n/d:NaN}return/^-?\d*\.?\d+$/.test(r)?+r:NaN};
+function chk(i){const q=FQ[i];if(q.pts!==null)return;const raw=q.o?((document.querySelector('input[name=o'+i+']:checked')||{}).value||''):document.getElementById('i'+i).value.trim();
+if(raw==='')return;let ok;if(q.tx){ok=raw===q.s}else{const v=pa(raw);if(isNaN(v)){q.msg='Escribe solo un número, con el signo − si es negativo, por ejemplo −15 o 24.';draw();return}ok=Math.abs(v-q.a)<1e-9}
+q.tries++;q.ans=raw;if(q.o&&!ok)q.bad.push(raw);
+if(ok){q.pts=pen(q.tries==1?1:.5,q);q.msg=okm(q)}
+else if(q.tries==1)q.msg='Casi. Repasa el recuadro "Recuerda" e inténtalo otra vez.';
+else{q.pts=0;q.msg='La solución era '+ans(q)+'. ¡Fíjate cómo se hace!'}
+draw();if(q.pts===null){const e=document.getElementById('i'+i);e&&e.focus()}else for(let k=i+1;k<FQ.length;k++){const e=document.getElementById('i'+k);if(e&&!e.disabled){e.focus();break}}}
+const C=[{s:'A. Sentido numérico: números positivos y negativos (concepto y utilidad)',c:['MAT.1.1.1','MAT.1.6.1','MAT.1.8.2']},
+{s:'A. Sentido numérico: el conjunto de los enteros (ordenación, valor absoluto y opuesto)',c:['MAT.1.1.3','MAT.1.5.1','MAT.1.7.1']},
+{s:'A. Sentido numérico: sumas y restas de números enteros (con y sin paréntesis)',c:['MAT.1.1.3','MAT.1.4.1','MAT.1.8.2']},
+{s:'A. Sentido numérico: producto y división de números enteros',c:['MAT.1.1.3','MAT.1.4.1','MAT.1.4.2']},
+{s:'A. Sentido numérico: operaciones combinadas con números enteros',c:['MAT.1.1.3','MAT.1.3.1','MAT.1.5.2']},
+{s:'A. Sentido numérico: potencias y raíces cuadradas de números enteros',c:['MAT.1.1.3','MAT.1.2.1','MAT.1.3.1','MAT.1.5.1']}];
+const CR={'MAT.1.3.1':'Formular y comprobar conjeturas sencillas en situaciones del entorno cercano, de forma guiada, trabajando de forma individual o colectiva la utilización del razonamiento inductivo para formular argumentos matemáticos, analizando patrones, propiedades y relaciones.','MAT.1.1.1':'Iniciarse en la interpretación de problemas matemáticos sencillos, reconociendo los datos dados, estableciendo, de manera básica, las relaciones entre ellos y comprendiendo las preguntas formuladas.','MAT.1.1.2':'Aplicar, en problemas de contextos cercanos de la vida cotidiana, herramientas y estrategias apropiadas, como pueden ser la descomposición en problemas más sencillos, el tanteo, el ensayo y error o la búsqueda de patrones, que contribuyan a la resolución de problemas de su entorno más cercano.','MAT.1.1.3':'Obtener las soluciones matemáticas en problemas de contextos cercanos de la vida cotidiana, activando los conocimientos necesarios, aceptando el error como parte del proceso.','MAT.1.2.1':'Comprobar, de forma razonada la corrección de las soluciones de un problema, usando herramientas digitales como calculadoras, hojas de cálculo o programas específicos.','MAT.1.2.2':'Comprobar, mediante la lectura comprensiva, la validez de las soluciones obtenidas en un problema comprobando su coherencia en el contexto planteado y evaluando el alcance y repercusión de estas soluciones desde diferentes perspectivas: igualdad de género, sostenibilidad, consumo responsable, equidad o no discriminación.','MAT.1.4.1':'Reconocer patrones en la resolución de problemas sencillos, organizar datos y descomponer un problema en partes más simples, facilitando su interpretación computacional y relacionando los aspectos básicos de la informática con las necesidades del alumnado.','MAT.1.4.2':'Modelizar situaciones del entorno cercano y resolver problemas sencillos de forma eficaz, interpretando y modificando algoritmos, creando modelos de situaciones cotidianas.','MAT.1.5.1':'Reconocer y usar las relaciones entre los conocimientos y experiencias matemáticas de los bloques de saberes formando un todo coherente, reconociendo y utilizando las conexiones entre ideas matemáticas en la resolución de problemas sencillos del entorno cercano.','MAT.1.5.2':'Realizar conexiones entre diferentes procesos matemáticos sencillos, aplicando conocimientos y experiencias previas y enlazándolas con las nuevas ideas.','MAT.1.6.1':'Reconocer situaciones en el entorno más cercano susceptibles de ser formuladas y resueltas mediante herramientas y estrategias matemáticas, estableciendo conexiones entre el mundo real y las matemáticas y usando los procesos inherentes a la investigación científica y matemática: inferir, medir, comunicar, clasificar y predecir, aplicando procedimientos sencillos en la resolución de problemas.','MAT.1.7.1':'Representar conceptos, procedimientos, información y resultados matemáticos usando herramientas digitales sencillas, y formas de representación adecuadas para visualizar ideas y estructurar procesos matemáticos, interpretando y resolviendo problemas del entorno cercano y valorando su utilidad para compartir información.','MAT.1.7.2':'Esbozar representaciones matemáticas utilizando herramientas de interpretación y modelización como expresiones simbólicas o gráficas que ayuden en la búsqueda de estrategias de resolución de una situación problematizada.','MAT.1.8.2':'Reconocer y emplear el lenguaje matemático presente en contextos cotidianos de su entorno personal, expresando y comunicando mensajes con contenido matemático y utilizando terminología matemática adecuada con precisión y rigor.'};
+const cual=n=>n<5?'Insuficiente':n<6?'Suficiente':n<7?'Bien':n<9?'Notable':'Sobresaliente';
+const bp=i=>St[i].reduce((s,q)=>s+(q.pts||0),0),fn=x=>x.toFixed(1).replace('.',','),nota=()=>St.flat().reduce((s,q)=>s+(q.pts||0),0)/FQ.length*10;
+const crit=()=>Object.keys(CR).sort().filter(k=>C.some(c=>c.c.includes(k))).map(k=>{const bs=C.map((c,i)=>c.c.includes(k)?i:-1).filter(i=>i>=0);return{k,t:CR[k],p:Math.round(bs.reduce((s,i)=>s+bp(i),0)/bs.reduce((s,i)=>s+St[i].length,0)*100)}});
+const pl=s=>String(s).replace(/<sup>(.*?)<\/sup>/g,'^$1').replace(/<[^>]+>/g,'').replace(/√/g,'raiz de ').replace(/−/g,'-').replace(/€/g,' euros').replace(/→/g,'->').replace(/[^\x00-\xFF]/g,'');
+const det=()=>{const sol=q=>typeof ans=='function'?ans(q):q.a,nm=document.getElementById('nm').value.trim()||'Sin nombre',cs=document.getElementById('cs').value.trim()||'sin indicar';
+return`<div class="card" id="det"><h2>📋 Detalle de los ejercicios</h2><p class="sub">Alumno/a: ${nm} · Curso: ${cs} · Fecha: ${new Date().toLocaleDateString('es-ES')} · Pistas usadas: ${St.flat().filter(q=>q.hu).length}</p>`+B.map((b,i)=>`<p class="bh" style="background:${TH[i].h}"><b>${b.e} ${b.n}</b> (${fn(bp(i))} / ${St[i].length})</p>`+St[i].map((q,j)=>`<div class="crit"><b>${mk(q)} ${off(i)+j+1}.</b> ${q.t}${q.alt?` <i>[${q.alt}]</i>`:''}<small>Respuesta: ${q.ans==null?'sin responder':q.ans}${mode=='con'?' · Solución: '+sol(q):''} · Puntos: ${q.pts==null?'-':String(q.pts).replace('.',',')}${q.hu?' · Pista usada (−0,25)':''}</small></div>`).join('')).join('')+`</div>`};
+function gate(v){v.innerHTML=`<div class="card"><h2>Antes de ver tu nota</h2><p>Elige qué informe quieres generar:</p>
+<div class="opts" role="radiogroup" aria-label="Tipo de informe" style="flex-direction:column;align-items:stretch"><label><input type="radio" name="md" value="sin"> Informe con resultados, sin soluciones</label>
+<label><input type="radio" name="md" value="con"> Informe con resultados y con soluciones (hace falta el código)</label></div>
+<p><label for="cd">Código (solo para el informe con soluciones):</label> <input id="cd" type="password" autocomplete="off" size="14"></p>
+<p><button class="go" onclick="setMode()">Ver mi nota y generar el informe</button></p>${St.flat().some(q=>q.pts===null)?'<p>Aún tienes ejercicios sin responder.</p><p><button class="go" style="background:var(--hi);color:#1d2a5b" onclick="resume()">▶ Seguir por donde iba</button></p>':''}<p class="msg wrong" id="gm" role="status"></p></div>`}
+function setMode(){const m=(document.querySelector('input[name=md]:checked')||{}).value,g=document.getElementById('gm');
+if(!m){g.textContent='Elige una de las dos opciones.';return}
+if(m=='con'&&document.getElementById('cd').value.trim().toLowerCase()!='revelar'){g.textContent='Código incorrecto.';return}
+mode=m;draw()}
+function report(v){if(!mode)return gate(v);
+const n=nota(),fl=St.flat(),pend=fl.filter(q=>q.pts===null).length,nm=document.getElementById('nm').value.trim()||'Sin nombre',cs=document.getElementById('cs').value.trim(),
+A=fl.filter(q=>q.pts>0&&q.tries==1).length,Bc=fl.filter(q=>q.pts>0&&q.tries>1).length,Z=fl.filter(q=>q.pts===0).length,H=fl.filter(q=>q.hu).length,sr=Math.round(n/2),mood=n>=9?'star':n>=7?'cheer':n>=5?'happy':'hi';
+const chip=(l,x,c)=>`<div class="chip" style="background:${c}"><b>${x}</b>${l}</div>`;
+v.innerHTML=`<div class="card"><div class="rhero"><div class="rav">${avSvg(mood)}</div><div class="rtx"><div class="rk">Informe de evaluación${mode=='con'?' · con soluciones':''}</div><div class="rn">${nm}</div><div class="rc">${cs?cs+' · ':''}${new Date().toLocaleDateString('es-ES')}</div><div class="rs" aria-label="${sr} estrellas de 5">${'⭐'.repeat(sr)}${'☆'.repeat(5-sr)}</div></div>
+<div class="rg"><div class="big">${fn(n)}</div><div>/ 10</div><b>${cual(n)}</b></div></div>
+<div class="hintc rmsg"><div class="hav">${avSvg('wink')}</div><div class="bub"><b>Chip dice:</b> ${amsg(n)}${pend?`<br>Te quedan ${pend} ejercicios sin responder.`:''}</div></div>
+<div class="chips">${chip('A la 1.ª',A,'#6fd68a')}${chip('A la 2.ª',Bc,'#5bb8ff')}${chip('Fallos',Z,'#ff8f7a')}${chip('Sin responder',pend,'#e3e3e3')}${chip('Pistas',H,'#ffc93c')}</div>
+<h2>🎨 Saberes básicos</h2><div class="bgrid">`+B.map((b,i)=>`<div class="bc" style="--c:${TH[i].h}"><div class="row"><span>${b.e} <b>${b.n}</b></span><span class="pill">${fn(bp(i))} / ${St[i].length}</span></div><div class="bar"><i style="width:${bp(i)/St[i].length*100}%;background:${TH[i].h}"></i></div><small>${C[i].s}</small></div>`).join('')+`</div>
+<h2>🎯 Criterios de evaluación</h2>`+crit().map((c,j)=>`<div class="crit"><div class="row" style="border:0;padding:0"><span><b>${c.k}</b></span><b>${c.p} %</b></div><small>${c.t}</small><div class="bar" style="height:12px"><i style="width:${c.p}%;background:${TH[j%7].h}"></i></div></div>`).join('')+
+`<p>${pend?'<button class="go" style="background:var(--hi);color:#1d2a5b" onclick="resume()">▶ Seguir por donde iba</button> ':''}<button class="go" onclick="makePdf()">Descargar informe en PDF</button> <button class="go" onclick="prn()">Imprimir / guardar como PDF</button> <button class="go" onclick="mode=null;draw()">Cambiar tipo de informe</button> <button class="go" style="background:var(--hi);color:#1d2a5b" onclick="start()">Empezar de nuevo</button></p><p class="msg" id="pm" role="status"></p></div>`+'<div class="pr">'+det()+'</div>'}
+function buildPdf(){
+const nm=document.getElementById('nm').value.trim()||'Sin nombre',cs=document.getElementById('cs').value.trim()||'sin indicar',n=nota(),d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),fl=St.flat();
+const KK=[29,42,91],GY=[90,90,90],A=fl.filter(q=>q.pts>0&&q.tries==1).length,Bc=fl.filter(q=>q.pts>0&&q.tries>1).length,Z=fl.filter(q=>q.pts===0).length,Pn=fl.filter(q=>q.pts===null).length,H=fl.filter(q=>q.hu).length,sr=Math.round(n/2),mood=n>=9?'star':n>=7?'cheer':n>=5?'happy':'hi';
+let y=16;try{d.setLineCap('round');d.setLineJoin('round')}catch(e){}
+const GR=['#ff7eb6','#ffc93c','#6fd68a','#5bb8ff'],lerp=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),gc=t=>{const q=Math.min(2.999,t*3),i=Math.floor(q);return lerp(rgb(GR[i]),rgb(GR[i+1]),q-i)};
+const band=(y0,h)=>{const N=70,w=210/N;for(let i=0;i<N;i++){d.setFillColor(...gc(i/(N-1)));d.rect(i*w,y0,w+.3,h,'F')}};
+const ck=h=>{if(y+h>282){d.addPage();y=16}};
+const T=(t,o={})=>{d.setFont('helvetica',o.b?'bold':'normal');d.setFontSize(o.s||10);d.setTextColor(...(o.c||[30,30,30]));d.splitTextToSize(pl(t),o.w||180).forEach(l=>{if(y>280){d.addPage();y=16}d.text(l,o.x||15,y);y+=(o.s||10)*.45});y+=o.g==null?1.5:o.g};
+const H2=(t,col)=>{ck(16);d.setFillColor(...rgb(col));d.setDrawColor(...KK);d.setLineWidth(.4);d.roundedRect(15,y-5,180,9,2.5,2.5,'FD');d.setTextColor(...KK);d.setFont('helvetica','bold');d.setFontSize(12);d.text(pl(t),19,y+1);y+=11};
+band(0,54);pdfAv(d,12,7,36,mood);
+y=17;T('Informe de evaluación'+(mode=='con'?' (con soluciones)':''),{b:1,s:16,x:54,w:108,c:KK,g:1});T(nm,{b:1,s:13,x:54,w:108,c:KK,g:1});T('Curso: '+cs+'  ·  Fecha: '+new Date().toLocaleDateString('es-ES'),{s:9.5,x:54,w:108,c:KK,g:1});T('Prueba de Números enteros · Matemáticas · 1.º ESO',{s:9,x:54,w:108,c:KK});
+d.setFillColor(255,255,255);d.setDrawColor(...KK);d.setLineWidth(1.2);d.circle(182,27,18,'FD');d.setTextColor(...KK);d.setFont('helvetica','bold');d.setFontSize(26);d.text(fn(n),182,29,{align:'center'});d.setFontSize(10);d.text('/ 10',182,35,{align:'center'});d.setFontSize(8);d.text(pl(cual(n)),182,40,{align:'center'});
+y=64;for(let i=0;i<5;i++){const cx=21+i*10;d.setFillColor(...rgb(i<sr?'#ffc93c':'#e3e3e3'));d.setDrawColor(...KK);d.setLineWidth(.4);poly(d,stp(0,0).map(q=>[cx+q[0]*.8,y+q[1]*.8]),'FD',true)}
+d.setTextColor(...KK);d.setFont('helvetica','bold');d.setFontSize(15);d.text(pl(cual(n)),76,y+2);
+y=74;d.setFillColor(255,246,220);d.setDrawColor(...KK);d.setLineWidth(.6);d.roundedRect(15,y,180,25,4,4,'FD');pdfAv(d,18,y+2,17,'wink');y+=8;T('Chip dice: '+amsg(n)+(Pn?' Te quedan '+Pn+' ejercicios sin responder.':''),{s:10.5,x:39,w:152,c:KK});
+y=104;
+[['A la 1.ª',A,'#6fd68a'],['A la 2.ª',Bc,'#5bb8ff'],['Fallos',Z,'#ff8f7a'],['Sin responder',Pn,'#e3e3e3'],['Pistas',H,'#ffc93c']].forEach((c,i)=>{const x=15+i*37;d.setFillColor(...rgb(c[2]));d.setDrawColor(...KK);d.setLineWidth(.5);d.roundedRect(x,y,34,19,3,3,'FD');d.setTextColor(...KK);d.setFont('helvetica','bold');d.setFontSize(15);d.text(String(c[1]),x+17,y+9,{align:'center'});d.setFontSize(8);d.text(pl(c[0]),x+17,y+15,{align:'center'})});
+y+=26;T('Calificación = puntos obtenidos ('+fl.length+' máx.) / '+fl.length+' x 10. Acierto a la primera: 1 punto; a la segunda: 0,5; fallo: 0. Usar una pista resta 0,25 puntos en ese ejercicio.',{s:8,c:GY,g:5});
+H2('Saberes básicos trabajados','#ffc93c');
+B.forEach((b,i)=>{ck(24);const col=TH[i].h;d.setFillColor(...rgb(col));d.setDrawColor(...KK);d.setLineWidth(.5);d.circle(19,y-1,3.4,'FD');d.setTextColor(...KK);d.setFont('helvetica','bold');d.setFontSize(8);d.text(String(i+1),19,y+.3,{align:'center'});d.setFontSize(10.5);d.text(pl(b.n),26,y);d.text(fn(bp(i))+' / '+St[i].length,195,y,{align:'right'});y+=3.5;
+d.setFillColor(236,236,236);d.roundedRect(26,y,169,3.4,1.7,1.7,'F');const w=169*bp(i)/St[i].length;if(w>1){d.setFillColor(...rgb(col));d.roundedRect(26,y,w,3.4,1.7,1.7,'F')}y+=7;T(C[i].s+'. Criterios: '+C[i].c.join(', '),{s:8,x:26,w:169,c:GY,g:3})});
+y+=2;H2('Criterios de evaluación (grado de logro)','#5bb8ff');
+crit().forEach((c,j)=>{ck(20);T(c.k+' ('+c.p+' %)',{b:1,c:KK,g:.5});T(c.t,{s:8.5,w:180,c:GY,g:1});d.setFillColor(236,236,236);d.roundedRect(15,y,180,3.4,1.7,1.7,'F');const w=180*c.p/100;if(w>1){d.setFillColor(...rgb(TH[j%7].h));d.roundedRect(15,y,w,3.4,1.7,1.7,'F')}y+=8});
+y+=2;H2('Detalle de los ejercicios','#ff7eb6');
+B.forEach((b,i)=>{ck(30);d.setFillColor(...rgb(TH[i].h));d.roundedRect(15,y-4.2,180,7,2,2,'F');d.setTextColor(...KK);d.setFont('helvetica','bold');d.setFontSize(10);d.text(pl(b.n)+'  ('+fn(bp(i))+' / '+St[i].length+')',18,y+.4);y+=7;
+St[i].forEach((q,j)=>{ck(16);d.setFillColor(...rgb(q.pts==null?'#bdbdbd':q.pts>0?'#2eb872':'#e5533d'));d.circle(18,y-1.2,1.8,'F');
+T((off(i)+j+1)+'. '+q.t+(q.alt?' ['+q.alt+']':''),{x:22,w:172,g:.5});T('Respuesta: '+(q.ans==null?'sin responder':q.ans)+(mode=='con'?'   Solución: '+ans(q):'')+'   Puntos: '+(q.pts==null?'-':String(q.pts).replace('.',','))+(q.hu?'   Pista usada (-0,25)':''),{s:9,x:26,w:168,c:GY,g:2.5})});y+=2});
+y+=3;T('Criterios de evaluación de Matemáticas de 1.º ESO según la Programación didáctica del Departamento de Matemáticas (IES Ntra. Sra. de la Cabeza, curso 2026-27).',{s:8,c:GY});
+const pn_=d.getNumberOfPages();for(let i=1;i<=pn_;i++){d.setPage(i);if(i>1)band(0,4);band(292,5);d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(...GY);d.text(pl('Chip · Números enteros · 1.º ESO · '+nm),15,289);d.text('Pág. '+i+' / '+pn_,195,289,{align:'right'})}
+return d}
+const fname=()=>'informe-1eso-numeros-enteros-'+(document.getElementById('nm').value.trim()||'Sin nombre').replace(/[^\wáéíóúñÁÉÍÓÚÑ ]/g,'').trim().replace(/\s+/g,'-')+'.pdf';
+const prn=()=>{try{window.print()}catch(e){document.getElementById('pm').textContent='No se puede imprimir desde esta vista. Usa la opción de imprimir de tu navegador.'}};
+async function makePdf(){const pm=document.getElementById('pm');pm.textContent='Preparando el informe...';let d;
+try{d=buildPdf()}catch(e){pm.textContent='No se ha podido crear el PDF en esta vista. Usa "Imprimir / guardar como PDF" o consulta el detalle de abajo.';return}
+const fn2=fname();
+try{const D=window.claude&&claude.use?await claude.use('downloads'):null;if(D){await D.save({filename:fn2,data:d.output('arraybuffer')});pm.textContent='Informe listo.';return}}catch(e){if(e&&e.code=='declined'){pm.textContent='Descarga cancelada.';return}}
+try{const u=URL.createObjectURL(d.output('blob')),a=document.createElement('a');a.href=u;a.download=fn2;document.body.appendChild(a);a.click();a.remove();pm.innerHTML='Si el PDF no se ha descargado, <a href="'+u+'" target="_blank" rel="noopener">ábrelo aquí</a> o usa "Imprimir / guardar como PDF".'}catch(e){pm.textContent='Usa "Imprimir / guardar como PDF" para guardar el informe.'}}
+const f2=x=>String(x).replace('.',','),pen=(x,q)=>Math.max(0,x-(q.hu?.25:0)),okm=q=>(q.tries==1?'¡Correcto! ':'¡Bien, a la segunda! ')+'+'+f2(q.pts)+(q.hu?' (pista: −0,25)':'');let hl=null;
+const K='#1d2a5b',rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const qp=(a,b,c,d,e,f,n)=>{n=n||8;return Array.from({length:n+1},(_,i)=>{const t=i/n,u=1-t;return[u*u*a+2*u*t*c+t*t*e,u*u*b+2*u*t*d+t*t*f]})};
+const stp=(x,y)=>Array.from({length:10},(_,i)=>{const t=-Math.PI/2+i*Math.PI/5,r=i%2?2.4:5.6;return[x+r*Math.cos(t),y+r*Math.sin(t)]});
+const pk=a=>a[Math.floor(MR()*a.length)];
+const newAv=()=>({c:pk(['#ffc93c','#ff8f7a','#6fd68a','#5bb8ff','#c58bff','#ff7eb6','#4fd1d1','#ffa94d']),s:pk([0,1,2]),a:pk([0,1,2,3]),x:pk([0,1,2,3]),k:pk(['#ff9aa2','#ff6f91','#ffb3c1'])});
+let AV=newAv();
+const avPrims=(m,o)=>{o=o||AV;const L=[],rx=[16,8,21][o.s];
+const ln=(x1,y1,x2,y2,sw,st)=>L.push({t:'line',x1,y1,x2,y2,sw,st});
+if(o.a==0){ln(29,4,29,12,2.5,K);L.push({t:'circ',x:29,y:4,r:3,f:K,st:K,sw:2})}
+else if(o.a==1){ln(20,5,21,12,2.5,K);ln(38,5,37,12,2.5,K);L.push({t:'circ',x:20,y:5,r:3,f:'#ff5d8f',st:K,sw:1.5},{t:'circ',x:38,y:5,r:3,f:'#ff5d8f',st:K,sw:1.5})}
+else if(o.a==2)L.push({t:'poly',p:stp(29,7),f:'#ffe066',st:K,sw:1.5});
+else L.push({t:'poly',p:[[20,13],[22,4],[26,10],[29,3],[32,10],[36,4],[38,13]],f:'#ffe066',st:K,sw:1.5});
+L.push({t:'rect',x:6,y:12,w:46,h:42,r:rx,f:o.c,st:K,sw:2.5});
+if(o.x==3)L.push({t:'path',p:qp(6,30,6,8,29,8).concat(qp(29,8,52,8,52,30)),st:K,sw:3},{t:'rect',x:2,y:26,w:7,h:14,r:3,f:'#ff5d8f',st:K,sw:2},{t:'rect',x:49,y:26,w:7,h:14,r:3,f:'#ff5d8f',st:K,sw:2});
+L.push({t:'circ',x:13,y:34,r:3,f:o.k,sw:0},{t:'circ',x:45,y:34,r:3,f:o.k,sw:0});
+const dot=x=>L.push({t:'circ',x,y:24,r:3.5,f:K}),arc=x=>L.push({t:'path',p:qp(x-4,26,x,19,x+4,26),st:K,sw:2.5}),star=x=>L.push({t:'poly',p:stp(x,24),f:K});
+if(m=='cheer'||m=='happy'){arc(21);arc(37)}else if(m=='wink'){dot(21);arc(37)}else if(m=='star'){star(21);star(37)}else{dot(21);dot(37)}
+if(m=='cheer'||m=='star')L.push({t:'poly',p:qp(19,36,29,48,39,36),f:K,st:K,sw:2});else L.push({t:'path',p:qp(20,36,29,45,38,36),st:K,sw:2.5});
+if(o.x==1){L.push({t:'circ',x:21,y:24,r:7,st:K,sw:2},{t:'circ',x:37,y:24,r:7,st:K,sw:2});ln(28,24,30,24,2,K)}
+if(o.x==2)L.push({t:'poly',p:[[47,13],[56,7],[56,19]],f:'#ff5d8f',st:K,sw:1.5},{t:'poly',p:[[47,13],[39,7],[39,19]],f:'#ff5d8f',st:K,sw:1.5},{t:'circ',x:47,y:13,r:2.5,f:'#ff5d8f',st:K,sw:1.5});
+return L};
+const avSvg=m=>{const pts=p=>p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+return`<svg viewBox="0 0 58 64" width="56" height="62" role="img" aria-label="Chip, tu ayudante">`+avPrims(m).map(p=>{const a=`fill="${p.f||'none'}" stroke="${p.st||'none'}" stroke-width="${p.sw||0}" stroke-linecap="round" stroke-linejoin="round"`;
+return p.t=='rect'?`<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="${p.r}" ${a}/>`:p.t=='circ'?`<circle cx="${p.x}" cy="${p.y}" r="${p.r}" ${a}/>`:p.t=='line'?`<line x1="${p.x1}" y1="${p.y1}" x2="${p.x2}" y2="${p.y2}" ${a}/>`:p.t=='poly'?`<polygon points="${pts(p.p)}" ${a}/>`:`<polyline points="${pts(p.p)}" ${a}/>`}).join('')+'</svg>'};
+const poly=(d,pts,sty,closed)=>{const dl=[];for(let i=1;i<pts.length;i++)dl.push([pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]]);d.lines(dl,pts[0][0],pts[0][1],[1,1],sty,closed)};
+const pdfAv=(d,X,Y,S,m)=>{const k=S/58;avPrims(m).forEach(p=>{const fl=p.f&&p.f!='none',sk=p.st&&p.st!='none'&&p.sw,sty=fl&&sk?'FD':fl?'F':'S';if(!fl&&!sk)return;if(fl)d.setFillColor(...rgb(p.f));if(sk){d.setDrawColor(...rgb(p.st));d.setLineWidth(p.sw*k)}
+if(p.t=='rect')d.roundedRect(X+p.x*k,Y+p.y*k,p.w*k,p.h*k,p.r*k,p.r*k,sty);else if(p.t=='circ')d.circle(X+p.x*k,Y+p.y*k,p.r*k,sty);else if(p.t=='line')d.line(X+p.x1*k,Y+p.y1*k,X+p.x2*k,Y+p.y2*k);else poly(d,p.p.map(q=>[X+q[0]*k,Y+q[1]*k]),p.t=='poly'?sty:'S',p.t=='poly')})};
+const TH=[
+{b:'#fff6dc',h:'#ffc93c',l:'#e8dcb5',o:'#1f9e89',db:'#141a36',dl:'#34407a'},
+{b:'#e3f2ff',h:'#5bb8ff',l:'#b9d9f0',o:'#1f8a70',db:'#10233b',dl:'#2c4a73'},
+{b:'#f1e6ff',h:'#c58bff',l:'#d9c4f2',o:'#2a9d8f',db:'#21183d',dl:'#4a3a7a'},
+{b:'#e2f8e7',h:'#6fd68a',l:'#bde2c4',o:'#1b8f5a',db:'#112a1f',dl:'#2f5a45'},
+{b:'#ffe8e2',h:'#ff8f7a',l:'#f1c3b8',o:'#1f9e89',db:'#301a1d',dl:'#6a3a3f'},
+{b:'#e0f7f7',h:'#4fd1d1',l:'#b3dfdf',o:'#1a8a8a',db:'#0f2a2c',dl:'#2a5a5c'},
+{b:'#ffeed2',h:'#ffa94d',l:'#efd1a4',o:'#2e9e6b',db:'#2e2314',dl:'#66502c'},
+{b:'#fde6f2',h:'#ff7eb6',l:'#f1c1da',o:'#1f9e89',db:'#2f1a2b',dl:'#6a3a5a'},
+{b:'#e8ecff',h:'#8fa2ff',l:'#c3ccf0',o:'#1f9e89',db:'#161b3d',dl:'#3a4580'},
+{b:'#f0f7d9',h:'#b5d94c',l:'#d3e2a5',o:'#1b8f5a',db:'#1f2a12',dl:'#4a5f2a'}];
+function theme(i){const t=TH[Math.min(i,TH.length-1)];let e=document.getElementById('th');if(!e){e=document.createElement('style');e.id='th';document.head.appendChild(e)}
+const dk=`--bg:${t.db};--hi:${t.h};--line:${t.dl};--ok:#46d1bb`;
+e.textContent=`:root{--bg:${t.b};--hi:${t.h};--line:${t.l};--ok:${t.o}}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){${dk}}}:root[data-theme="dark"]{${dk}}`}
+const mk=q=>q.pts==null?'⬜':q.pts>0?'✅':'❌';
+const amsg=n=>n>=9?'¡Increíble! Dominas los números enteros y sus operaciones. ¡Eres una estrella!':n>=7?'¡Muy bien! Estás muy cerca de la cima. Repasa los fallos y llegarás arriba del todo.':n>=5?'¡Aprobado! Buen trabajo. Mira el detalle de los ejercicios y repasa lo que se te resistió.':'No te desanimes. Repasa los recuadros «Recuerda», usa las pistas y vuelve a intentarlo. ¡Tú puedes!';
+const say=(t,m)=>{const a=document.getElementById('ava'),b=document.getElementById('avt');if(a)a.innerHTML=avSvg(m||'hi');if(b)b.textContent=t};
+const HT=[];
+const hintFor=t=>{const h=HT.find(x=>x[0].test(t));return h?h[1]:'Lee con calma el enunciado, repasa el recuadro «Recuerda» y resuélvelo paso a paso.'};
+let lastCur=0,lm='cheer';function resume(){const k=FQ.findIndex(q=>q.pts===null);if(k<0)return;cur=0;draw();const e=document.getElementById('i'+k)||document.querySelector('input[name=o'+k+']');if(e){e.scrollIntoView({block:'center'});e.focus()}}function hint(i){const q=FQ[i];if(q.hu||q.pts!==null)return;q.hu=1;const ms=['wink','star','happy','cheer'].filter(x=>x!=lm);q.hm=lm=ms[Math.floor(MR()*ms.length)];hl=q;draw();hl=null;const a=document.getElementById('ava');if(a)a.innerHTML=avSvg(q.hm)}
+const hb=(q,i)=>q.hu?`<div class="t hintc"><div class="hav${q===hl?' pop':''}">${avSvg(q.hm||'wink')}</div><div class="bub"><b>Chip te da una pista:</b> ${q.h}<div><button class="go" onclick="speak(FQ[${i}].h,this)">🔊 Escuchar la pista</button></div></div></div>`:q.pts===null?`<button class="go hb" onclick="hint(${i})">💡 Pedir pista (−0,25 puntos)</button>`:'';
+const PRES='¡Hola! Soy Chip, tu ayudante de repaso. Escribe tu nombre y tu curso y empezamos. En cada ejercicio puedes pedirme una pista, y si quieres te la leo en voz alta. Pero ojo: si usas una pista, ese ejercicio tendrá una penalización del 25 % de su valor, es decir, 0,25 puntos menos. Y la respuesta tendrás que encontrarla tú. ¡Mucho ánimo!';
+let VC=[],VK='chip_voz2';
+const FM=/m[oó]nica|paulina|helena|sabina|laura|elvira|dalia|salome|lola|esperanza|marisol|female|mujer|mar[ií]a|luc[ií]a|elena|ximena|valentina|camila/i,ML=/pablo|diego|jorge|raul|carlos|enrique|alvaro|alonso|jaime|andr[eé]s|gonzalo|tom[aá]s|male|hombre/i;
+const vsc=v=>(/natural|neural|online|premium|enhanced|mejorada/i.test(v.name)?40:0)+(/google/i.test(v.name)?20:0)+(/^es-(ES|MX|US)/i.test(v.lang)?3:0)-(/desktop|espeak|compact|novelty/i.test(v.name)?25:0);
+const gv=()=>{try{return localStorage.getItem(VK)=='P'?'P':'L'}catch(e){return'L'}};
+function loadVoices(){const ss=window.speechSynthesis,sel=document.getElementById('vz');if(ss)VC=((ss.getVoices&&ss.getVoices())||[]).filter(v=>/^es/i.test(v.lang)).sort((a,b)=>vsc(b)-vsc(a));
+if(sel){const c=gv();sel.innerHTML=`<option value="L"${c=='L'?' selected':''}>Voz de Laura</option><option value="P"${c=='P'?' selected':''}>Voz de Pablo</option>`}}
+const pickVoice=()=>{if(!VC.length)loadVoices();if(!VC.length)return null;const L=gv()=='L',rx=L?/laura/i:/pablo/i,mine=L?FM:ML,other=L?ML:FM;
+return VC.find(v=>rx.test(v.name))||VC.find(v=>mine.test(v.name))||VC.find(v=>!other.test(v.name))||VC[0]};
+function setVz(n){try{localStorage.setItem(VK,n)}catch(e){}speak(n=='P'?'¡Hola! Soy Chip, y esta es la voz de Pablo.':'¡Hola! Soy Chip, y esta es la voz de Laura.',null)}
+try{window.speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
+function speak(text,btn){const ss=window.speechSynthesis;if(!ss||typeof SpeechSynthesisUtterance=='undefined'){if(btn)btn.textContent='🔇 La voz no está disponible aquí';return}
+if(btn&&btn.dataset.on=='1'){ss.cancel();return}
+ss.cancel();document.querySelectorAll('[data-on="1"]').forEach(x=>{x.dataset.on='0';x.textContent=x.dataset.t});
+const fin=()=>{if(btn){btn.dataset.on='0';btn.textContent=btn.dataset.t}};if(btn){btn.dataset.t=btn.dataset.t||btn.textContent;btn.dataset.on='1';btn.textContent='⏹ Parar'}
+text=String(text).replace(/<sup>(.*?)<\/sup>/g,' elevado a $1 ').replace(/<[^>]+>/g,'').replace(/−/g,' menos ').replace(/√/g,' raíz de ');
+const v=pickVoice(),fr=(text.match(/[^.!?…]+[.!?…]*/g)||[text]).map(x=>x.trim()).filter(Boolean).flatMap(x=>x.length>95?(x.match(/[^,;:]+[,;:]?/g)||[x]).reduce((r,p)=>{const l=r[r.length-1];if(l&&l.length+p.length<70)r[r.length-1]=l+p;else r.push(p);return r},[]).map(y=>y.trim()):[x]);
+fr.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:'es-ES';if(v)u.voice=v;const ex=/!\s*$/.test(t),qs=/\?\s*$/.test(t);u.pitch=Math.min(2,(gv()=='P'?1.5:1.8)+MR()*.15+(ex?.1:0)+(qs?.12:0));u.rate=1.1+MR()*.06+(ex?.04:0);u.volume=1;if(i==fr.length-1){u.onend=fin;u.onerror=fin}else u.onerror=fin;ss.speak(u)})}
+const stc=q=>q.pts===null?(q.tries?'w':'n'):q.pts>0?(q.tries==1?'a':'b'):'z';
+const hs=x=>{let h=0;for(const c of x)h=(h*31+c.charCodeAt(0))%1679616;return h.toString(36)};
+const b64=x=>btoa(unescape(encodeURIComponent(x))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const ub64=x=>decodeURIComponent(escape(atob(x.replace(/-/g,'+').replace(/_/g,'/'))));
+function mkCode(){const cl=x=>String(x).replace(/[;|]/g,''),p=[seed,cur,cl(document.getElementById('nm').value.trim()),cl(document.getElementById('cs').value.trim()),St.flat().map(q=>(q.hu?'h':'')+stc(q)+(q.ans==null?'':cl(q.ans))).join(';')].join('|');return'E1.'+b64(p)+'.'+hs(p)}
+function ldCode(txt){try{const m=txt.trim().replace(/\s+/g,'').match(/^E1\.([\w-]+)\.([0-9a-z]+)$/);if(!m)throw 0;const p=ub64(m[1]);if(hs(p)!==m[2])throw 1;const a=p.split('|'),it=a[4].split(';');if(it.length!=FQ.length)throw 2;gen(+a[0]);let k=0;
+St.forEach(b=>b.forEach(q=>{let s=it[k++];if(s[0]=='h'){q.hu=1;s=s.slice(1)}const c=s[0],v=s.slice(1);if(c=='n')return;q.ans=v;q.tries=c=='a'||c=='w'?1:2;if(c=='w'){q.msg='Casi. Repasa el recuadro "Recuerda" e inténtalo otra vez.';if(q.o)q.bad=[v]}else{q.pts=c=='a'?pen(1,q):c=='b'?pen(.5,q):0;q.msg=c!='z'?okm(q):'La solución era '+ans(q)+'. ¡Fíjate cómo se hace!'}}));
+document.getElementById('nm').value=a[2];document.getElementById('cs').value=a[3];cur=Math.min(+a[1],1);mode=null;draw();return''}catch(e){return'Código no válido, incompleto o de otra unidad. Revisa que lo has copiado entero.'}}
+const pnl=h=>{document.getElementById('pn').innerHTML=h};
+function svOpen(){const c=mkCode();pnl(`<div class="card"><h2>Tu código de progreso</h2><p>Copia este código y guárdalo. Para continuar, abre de nuevo el enlace, pulsa «Continuar con un código» y pégalo.</p><textarea id="cdt" readonly rows="5" style="width:100%">${c}</textarea><p><button class="go" onclick="cpCode()">Copiar código</button> <button class="go" onclick="pnl('')">Cerrar</button> <span class="msg good" id="cpm"></span></p><p class="sub">Longitud del código: ${c.length} caracteres</p></div>`)}
+function cpCode(){const t=document.getElementById('cdt'),m=document.getElementById('cpm');t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+if(!ok&&navigator.clipboard)navigator.clipboard.writeText(t.value).then(()=>m.textContent='Copiado.',()=>m.textContent='Selecciona el texto y cópialo a mano.');else m.textContent=ok?'Copiado.':'Selecciona el texto y cópialo a mano.'}
+function ldOpen(){pnl(`<div class="card"><h2>Continuar con un código</h2><p>Pega aquí tu código de progreso:</p><textarea id="cdi" rows="4" style="width:100%"></textarea><p><button class="go" onclick="ldGo()">Cargar</button> <button class="go" onclick="pnl('')">Cerrar</button></p><p class="msg wrong" id="ldm" role="status"></p></div>`)}
+function ldGo(){const m=ldCode(document.getElementById('cdi').value);if(m)document.getElementById('ldm').textContent=m;else pnl('')}
+start();
+say(PRES,'cheer');
+loadVoices();
+</script>
+</body>
+</html>
