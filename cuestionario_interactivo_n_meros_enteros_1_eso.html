@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario Interactivo: Números Enteros (1º ESO)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        .option-btn { transition: all 0.2s ease-in-out; }
+        .option-btn:hover:not(:disabled) { transform: translateY(-2px); }
+
+        /* Estilos optimizados para impresión / PDF nativo con window.print() */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            /* Ocultar elementos innecesarios durante la impresión */
+            header, footer, #screen-welcome, #screen-quiz, [data-print-ignore="true"] {
+                display: none !important;
+            }
+            /* Mostrar únicamente el contenedor de resultados */
+            #screen-results {
+                display: block !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            #pdf-report-area {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen text-slate-800 flex flex-col justify-between font-sans">
+
+    <!-- Header -->
+    <header class="bg-indigo-700 text-white py-6 shadow-md">
+        <div class="max-w-4xl mx-auto px-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold">Números Enteros — 1º ESO</h1>
+                <p class="text-indigo-200 text-sm">Evaluación Interactiva de Matemáticas</p>
+            </div>
+            <div class="flex items-center gap-3 flex-wrap justify-end"><input type="text" id="header-name" autocomplete="name" placeholder="Nombre y apellidos" aria-label="Nombre y apellidos del alumno/a" class="bg-indigo-900 text-white placeholder-indigo-300 text-sm px-3 py-1.5 rounded-lg border border-indigo-400 w-44 sm:w-60 outline-none focus:ring-2 focus:ring-white"><button type="button" id="header-pdf-btn" onclick="generatePDF()" class="bg-white text-indigo-700 hover:bg-indigo-50 text-sm font-semibold px-3 py-1.5 rounded-lg shadow transition">Descargar PDF</button></div>
+        </div>
+    <div class="max-w-4xl mx-auto px-4 mt-4"><div class="flex justify-between text-xs text-indigo-100 mb-1"><span id="global-progress-text">0 de 30 preguntas respondidas</span><span id="global-progress-pct">0%</span></div><div id="global-progress" class="w-full bg-indigo-900 h-2.5 rounded-full overflow-hidden" role="progressbar" aria-label="Progreso del cuestionario" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="global-progress-bar" class="bg-emerald-400 h-2.5 rounded-full transition-all duration-300" style="width:0%"></div></div></div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+
+        <!-- STEP 1: Registration Screen -->
+        <section id="screen-welcome" class="bg-white rounded-2xl shadow-lg p-8 max-w-lg mx-auto text-center space-y-6">
+            <div class="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+            </div>
+            <div>
+                <h2 class="text-2xl font-bold text-slate-800 mb-2">¡Bienvenido a la prueba!</h2>
+                <p class="text-slate-600 text-sm leading-relaxed">Completa este cuestionario de 30 preguntas sobre conceptos, operaciones combinadas y problemas prácticos con números enteros.</p>
+            </div>
+            
+            <form id="start-form" class="space-y-4 text-left">
+                <div>
+                    <label for="student-name" class="block text-sm font-medium text-slate-700 mb-1">Nombre y Apellidos del alumno/a:</label>
+                    <input type="text" id="student-name" required placeholder="Ej. Lucía Gómez" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    Comenzar Cuestionario
+                </button>
+            </form>
+        </section>
+
+        <!-- STEP 2: Quiz Screen -->
+        <section id="screen-quiz" class="hidden space-y-6">
+            <!-- Progress Bar & Status -->
+            <div class="bg-white rounded-xl shadow-sm p-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <div class="w-full sm:w-2/3">
+                    <div class="flex justify-between text-sm text-slate-600 mb-1">
+                        <span id="question-progress-text">Pregunta 1 de 30</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 3.33%;"></div>
+                    </div>
+                </div>
+                <div class="flex gap-4 text-sm font-semibold">
+                    <span class="text-emerald-600">Aciertos: <span id="correct-count">0</span></span>
+                    <span class="text-rose-600">Fallos: <span id="incorrect-count">0</span></span>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 sm:p-8 space-y-6">
+                <div class="flex items-center gap-2">
+                    <span id="question-category" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 bg-indigo-100 text-indigo-700 rounded-md">Conceptos</span>
+                </div>
+                <h3 id="question-text" class="text-lg sm:text-xl font-semibold text-slate-800 leading-relaxed">
+                    Cargando pregunta...
+                </h3>
+
+                <!-- Options Grid -->
+                <div id="options-container" class="grid grid-cols-1 gap-3 pt-2">
+                    <!-- Dynamic option buttons injected here -->
+                </div>
+
+                <!-- Feedback Message -->
+                <div id="feedback-container" class="hidden p-4 rounded-xl text-sm leading-relaxed">
+                    <div id="feedback-title" class="font-bold mb-1"></div>
+                    <div id="feedback-text"></div>
+                </div>
+
+                <!-- Next Button -->
+                <div class="flex justify-end pt-4">
+                    <button id="next-btn" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-6 rounded-lg transition flex items-center gap-2">
+                        <span>Siguiente Pregunta</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 3: Results Report Screen -->
+        <section id="screen-results" class="hidden space-y-6">
+            <div id="pdf-report-area" class="bg-white rounded-2xl shadow-lg p-8 text-center max-w-2xl mx-auto space-y-6">
+                <div id="badge-icon" class="w-20 h-20 mx-auto rounded-full flex items-center justify-center">
+                    <!-- Icon injected by JS -->
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">Informe Final de Resultados</h2>
+                    <p id="report-student-name" class="text-indigo-600 font-semibold text-lg mt-1"></p>
+                    <p class="text-slate-500 text-sm">Fecha: <span id="report-date"></span></p>
+                </div>
+
+                <!-- Metrics Grid -->
+                <div class="grid grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div>
+                        <span class="block text-slate-500 text-xs uppercase font-medium">Nota Final</span>
+                        <span id="final-score" class="text-3xl font-extrabold text-indigo-600">0 / 10</span>
+                    </div>
+                    <div>
+                        <span class="block text-slate-500 text-xs uppercase font-medium">Aciertos</span>
+                        <span id="report-correct" class="text-3xl font-extrabold text-emerald-600">0</span>
+                    </div>
+                    <div>
+                        <span class="block text-slate-500 text-xs uppercase font-medium">Porcentaje</span>
+                        <span id="report-percentage" class="text-3xl font-extrabold text-slate-800">0%</span>
+                    </div>
+                </div>
+
+                <!-- Category Breakdown -->
+                <div class="text-left space-y-3">
+                    <h4 class="font-bold text-slate-700 text-sm uppercase tracking-wider">Rendimiento por Bloques:</h4>
+                    <div id="category-breakdown" class="space-y-2">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Actions: Download PDF & Restart -->
+                <div class="pt-4 flex flex-col sm:flex-row gap-3 justify-center no-print" data-print-ignore="true">
+                    <button id="download-pdf-btn" onclick="generatePDF()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-6 rounded-lg transition flex items-center justify-center gap-2 shadow-md hover:shadow-lg">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H7a2 2 0 00-2 2v4h10z"></path></svg>
+                        <span>Descargar PDF</span>
+                    </button>
+                    <button onclick="restartQuiz()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition">
+                        Reintentar Cuestionario
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-200 py-4 text-center text-xs text-slate-500 border-t border-slate-300">
+        Cuestionario Didáctico de Matemáticas 1º ESO — Evaluación de Números Enteros
+    </footer>
+
+    <script>
+        // Datos de preguntas adaptados a 1º de la ESO (30 preguntas: 10 Conceptos, 10 Operaciones Combinadas, 10 Problemas de Aplicación)
+        const rawQuestions = [
+            // Conceptos (1-10)
+            {
+                category: "Conceptos",
+                question: "¿Qué indica el valor absoluto de un número entero?",
+                options: [
+                    { text: "La distancia desde el número hasta el cero en la recta numérica.", isCorrect: true, rationale: "El valor absoluto es siempre la distancia al 0 en la recta numérica, por lo que nunca es negativo (por ejemplo, |-6| = 6)." },
+                    { text: "El signo positivo o negativo que lleva delante el número.", isCorrect: false, rationale: "El signo indica si está a la derecha o a la izquierda del cero, no la distancia hasta él." },
+                    { text: "El número entero que está justo antes en la recta numérica.", isCorrect: false, rationale: "Eso corresponde al anterior del número, no a su valor absoluto." },
+                    { text: "El resultado de cambiarle el signo al número original.", isCorrect: false, rationale: "Cambiar el signo es hallar el opuesto; si el número es negativo, su opuesto es positivo, pero si es positivo, su opuesto es negativo." }
+                ]
+            },
+            {
+                category: "Conceptos",
+                question: "¿Cuál es el opuesto de -9?",
+                options: [
+                    { text: "9", isCorrect: true, rationale: "El opuesto de un número entero tiene el mismo valor absoluto pero signo contrario; el opuesto de -9 es +9 (o 9)." },
+                    { text: "-9", isCorrect: false, rationale: "Ese es el mismo número, no su opuesto." },
+                    { text: "0", isCorrect: false, rationale: "El cero es su propio opuesto, pero -9 tiene opuesto distinto de cero." },
+                    { text: "-1/9", isCorrect: false, rationale: "Eso es una fracción, no el opuesto entero de -9." }
+                ]
+            },
+            {
+                category: "Conceptos",
+                question: "¿Qué comparación entre dos números enteros es correcta?",
+                options: [
+                    { text: "-4 > -7", isCorrect: true, rationale: "En la recta numérica, -4 está más a la derecha que -7, por lo que -4 es mayor que -7." },
+                    { text: "-9 > -3", isCorrect: false, rationale: "-9 está más a la izquierda que -3 en la recta numérica, por tanto -9 es menor que -3." },
+                    { text: "-1 < -5", isCorrect: false, rationale: "-1 está más cerca del cero (más a la derecha) que -5, así que -1 es mayor que -5." },
+                    { text: "0 < -2", isCorrect: false, rationale: "El cero siempre es mayor que cualquier número entero negativo." }
+                ]
+            },
+            {
+                category: "Conceptos",
+                question: "¿Cuánto vale |-12|?",
+                options: [
+                    { text: "12", isCorrect: true, rationale: "La distancia de -12 al 0 en la recta numérica es de 12 unidades, por lo que |-12| = 12." },
+                    { text: "-12", isCorrect: false, rationale: "El valor absoluto nunca es negativo." },
+                    { text: "0", isCorrect: false, rationale: "Solo el valor absoluto de 0 es igual a 0." },
+                    { text: "24", isCorrect: false, rationale: "No se duplica la distancia; es exactamente 12." }
+                ]
+            },
+            {
+                category: "Conceptos",
+                question: "Si sumamos dos números enteros negativos, ¿cómo es el resultado?",
+                options: [
+                    { text: "Siempre es un número entero negativo.", isCorrect: true, rationale: "Al sumar dos negativos, se suman sus valores absolutos y se mantiene el signo negativo (por ejemplo, -3 + (-5) = -8)." },
+                    { text: "Siempre es un número entero positivo.", isCorrect: false, rationale: "Sumar dos cantidades negativas aleja aún más hacia la izquierda del cero." },
+                    { text: "Siempre es igual a cero.", isCorrect: false, rationale: "Solo da cero al sumar un número y su opuesto." },
+                    { text: "A veces positivo y a veces negativo, según el orden.", isCorrect: false, rationale: "La suma es conmutativa y dos negativos siempre dan negativo." }
+                ]
+            },
+            {
+                category: "Conceptos",
+                question: "¿A qué equivale restar un número entero negativo, como en 6 - (-4)?",
+                options: [
+                    { text: "A sumar su opuesto: 6 + 4 = 10.", isCorrect: true, rationale: "Restar (-4) equivale a sumar +4: 6 - (-4) = 6 + 4 = 10." },
+                    { text: "A restar los valores absolutos: 6 - 4 = 2.", isCorrect: false, rationale: "El signo menos delante del paréntesis cambia el signo del -4 a +4." },
+                    { text: "A sumar un número negativo: 6 + (-4) = 2.", isCorrect: false, rationale: "En 6 - (-4) hay dos signos negativos juntos, que equivalen a sumar +4." },
+                    { text: "A multiplicar 6 por -4.", isCorrect: false, rationale: "Es una resta, no un producto." }
+                ]
+            },
+            {
+                category: "Conceptos",
+                question: "Según la regla de los signos en la multiplicación, ¿qué signo tiene el producto de dos números enteros con distinto signo?",
+                options: [
+                    { text: "Negativo (-).", isCorrect: true, rationale: "Multiplicar un positivo por un negativo (+ · - o - · +) da siempre un resultado negativo." },
+                    { text: "Positivo (+).", isCorrect: false, rationale: "El producto es positivo cuando ambos factores tienen el mismo signo." },
+                    { text: "Depende de cuál de los dos factores sea mayor.", isCorrect: false, rationale: "En la multiplicación y división, el signo depende de si los factores tienen igual o distinto signo." },
+                    { text: "Siempre es cero.", isCorrect: false, rationale: "Solo es cero si al menos uno de los factores es 0." }
+                ]
+            },
+            {
+                category: "Conceptos",
+                question: "¿Cuál es el signo del resultado al dividir dos números enteros negativos, por ejemplo (-20) : (-4)?",
+                options: [
+                    { text: "Positivo (+), dando 5.", isCorrect: true, rationale: "Dividir dos números con el mismo signo (negativo entre negativo) da un resultado positivo: (-20) : (-4) = +5." },
+                    { text: "Negativo (-), dando -5.", isCorrect: false, rationale: "Dos signos negativos en división dan positivo, no negativo." },
+                    { text: "Negativo (-), dando -80.", isCorrect: false, rationale: "Es una división (20 : 4 = 5), no una multiplicación." },
+                    { text: "Positivo (+), dando 16.", isCorrect: false, rationale: "20 dividido entre 4 es 5, no 16." }
+                ]
+            },
+            {
+                category: "Conceptos",
+                question: "¿Qué orden de prioridad se sigue en las operaciones combinadas con números enteros?",
+                options: [
+                    { text: "1º Paréntesis y corchetes, 2º multiplicaciones y divisiones, 3º sumas y restas.", isCorrect: true, rationale: "Primero se resuelven paréntesis/corchetes, luego multiplicaciones y divisiones de izquierda a derecha, y al final sumas y restas." },
+                    { text: "1º Sumas y restas, 2º multiplicaciones y divisiones, 3º paréntesis.", isCorrect: false, rationale: "Es justo el orden inverso al correcto." },
+                    { text: "Siempre de izquierda a derecha sin importar el tipo de operación.", isCorrect: false, rationale: "Las multiplicaciones y divisiones tienen prioridad sobre las sumas y restas." },
+                    { text: "Primero las divisiones, luego las restas, después las multiplicaciones y al final las sumas.", isCorrect: false, rationale: "Multiplicaciones y divisiones tienen la misma prioridad entre sí y van antes que sumas y restas." }
+                ]
+            },
+            {
+                category: "Conceptos",
+                question: "¿Qué número entero se encuentra a igual distancia de -6 y de +2 en la recta numérica?",
+                options: [
+                    { text: "-2", isCorrect: true, rationale: "Desde -6 hasta -2 hay 4 unidades (-6, -5, -4, -3, -2) y desde -2 hasta +2 también hay 4 unidades (-1, 0, 1, 2)." },
+                    { text: "-4", isCorrect: false, rationale: "De -6 a -4 hay 2 unidades, pero de -4 a +2 hay 6 unidades." },
+                    { text: "0", isCorrect: false, rationale: "De -6 a 0 hay 6 unidades, pero de 0 a +2 solo hay 2 unidades." },
+                    { text: "4", isCorrect: false, rationale: "El 4 está a la derecha de +2, no entre -6 y +2." }
+                ]
+            },
+
+            // Operaciones Combinadas (11-20)
+            {
+                category: "Operaciones Combinadas",
+                question: "Calcula: (-7) + (+12) - (-3)",
+                options: [
+                    { text: "8", isCorrect: true, rationale: "Quitamos paréntesis: -7 + 12 + 3 = 5 + 3 = 8." },
+                    { text: "2", isCorrect: false, rationale: "Restó 3 en vez de sumar su opuesto al hacer - (-3)." },
+                    { text: "-22", isCorrect: false, rationale: "Sumó todos los valores como negativos." },
+                    { text: "16", isCorrect: false, rationale: "Sumó 7 + 12 + 3 sin respetar el -7 inicial." }
+                ]
+            },
+            {
+                category: "Operaciones Combinadas",
+                question: "Resuelve: 15 - 4 · 3",
+                options: [
+                    { text: "3", isCorrect: true, rationale: "Primero la multiplicación: 4 · 3 = 12. Después la resta: 15 - 12 = 3." },
+                    { text: "33", isCorrect: false, rationale: "Restó 15 - 4 = 11 antes de multiplicar por 3." },
+                    { text: "27", isCorrect: false, rationale: "Sumó 12 en lugar de restarlo." },
+                    { text: "-3", isCorrect: false, rationale: "Invirtió la resta (12 - 15)." }
+                ]
+            },
+            {
+                category: "Operaciones Combinadas",
+                question: "Calcula: (-6) · (+4) : (-3)",
+                options: [
+                    { text: "8", isCorrect: true, rationale: "De izquierda a derecha: (-6) · (+4) = -24; luego (-24) : (-3) = +8." },
+                    { text: "-8", isCorrect: false, rationale: "Al dividir -24 entre -3, dos signos negativos dan positivo (+8)." },
+                    { text: "2", isCorrect: false, rationale: "Dividió 6 entre 3 en vez de operar (-24) : (-3)." },
+                    { text: "-72", isCorrect: false, rationale: "Multiplicó por -3 en lugar de dividir." }
+                ]
+            },
+            {
+                category: "Operaciones Combinadas",
+                question: "Halla el resultado de: 8 - (9 - 14) + (-2)",
+                options: [
+                    { text: "11", isCorrect: true, rationale: "Paréntesis: 9 - 14 = -5. Luego: 8 - (-5) + (-2) = 8 + 5 - 2 = 11." },
+                    { text: "1", isCorrect: false, rationale: "Calculó 8 - 5 - 2 en vez de sumar +5 al restar -5." },
+                    { text: "15", isCorrect: false, rationale: "Sumó 2 en vez de restar (-2)." },
+                    { text: "-1", isCorrect: false, rationale: "Error en el signo del paréntesis." }
+                ]
+            },
+            {
+                category: "Operaciones Combinadas",
+                question: "Resuelve: (-5) · [ 2 - (-3) ]",
+                options: [
+                    { text: "-25", isCorrect: true, rationale: "Corchete: 2 - (-3) = 2 + 3 = 5. Multiplicación: (-5) · 5 = -25." },
+                    { text: "25", isCorrect: false, rationale: "Un factor negativo por uno positivo da resultado negativo (-25)." },
+                    { text: "5", isCorrect: false, rationale: "Calculó 2 - 3 = -1 dentro del corchete." },
+                    { text: "-5", isCorrect: false, rationale: "Multiplicó -5 por 1 en vez de por 5." }
+                ]
+            },
+            {
+                category: "Operaciones Combinadas",
+                question: "Calcula: 24 : (-6) - (-2) · 5",
+                options: [
+                    { text: "6", isCorrect: true, rationale: "División: 24 : (-6) = -4. Multiplicación: (-2) · 5 = -10. Resta: -4 - (-10) = -4 + 10 = 6." },
+                    { text: "-14", isCorrect: false, rationale: "Hizo -4 - 10 en vez de -4 - (-10)." },
+                    { text: "14", isCorrect: false, rationale: "Calculó 24 : (-6) como +4." },
+                    { text: "-6", isCorrect: false, rationale: "Invirtió el signo final." }
+                ]
+            },
+            {
+                category: "Operaciones Combinadas",
+                question: "Obtén el valor de: -10 + 3 · (5 - 8)",
+                options: [
+                    { text: "-19", isCorrect: true, rationale: "Paréntesis: 5 - 8 = -3. Multiplicación: 3 · (-3) = -9. Suma: -10 + (-9) = -19." },
+                    { text: "-1", isCorrect: false, rationale: "Multiplicó 3 por +3 en vez de por -3." },
+                    { text: "-21", isCorrect: false, rationale: "Restó -10 - 3 antes de multiplicar." },
+                    { text: "19", isCorrect: false, rationale: "Error de signo al sumar dos números negativos." }
+                ]
+            },
+            {
+                category: "Operaciones Combinadas",
+                question: "Calcula: [ (-18) + 6 ] : (-4)",
+                options: [
+                    { text: "3", isCorrect: true, rationale: "Corchete: -18 + 6 = -12. División: (-12) : (-4) = +3." },
+                    { text: "-3", isCorrect: false, rationale: "Negativo entre negativo da positivo (+3)." },
+                    { text: "6", isCorrect: false, rationale: "Dividió -24 entre -4 por error en el corchete." },
+                    { text: "-6", isCorrect: false, rationale: "Error de cálculo y de signo." }
+                ]
+            },
+            {
+                category: "Operaciones Combinadas",
+                question: "Resuelve: 7 - [ 10 - (4 + 9) ]",
+                options: [
+                    { text: "10", isCorrect: true, rationale: "Paréntesis: 4 + 9 = 13. Corchete: 10 - 13 = -3. Final: 7 - (-3) = 7 + 3 = 10." },
+                    { text: "4", isCorrect: false, rationale: "Hizo 7 - 3 en vez de 7 - (-3)." },
+                    { text: "-6", isCorrect: false, rationale: "Error al restar dentro del corchete." },
+                    { text: "16", isCorrect: false, rationale: "Sumó 10 + 13 dentro del corchete." }
+                ]
+            },
+            {
+                category: "Operaciones Combinadas",
+                question: "Calcula: (-3) · (-2) + (-15) : 3",
+                options: [
+                    { text: "1", isCorrect: true, rationale: "Producto: (-3) · (-2) = +6. División: (-15) : 3 = -5. Suma: 6 + (-5) = 1." },
+                    { text: "11", isCorrect: false, rationale: "Calculó (-15) : 3 como +5 en vez de -5." },
+                    { text: "-11", isCorrect: false, rationale: "Calculó (-3) · (-2) como -6 en vez de +6." },
+                    { text: "-1", isCorrect: false, rationale: "Invirtió la resta (5 - 6)." }
+                ]
+            },
+
+            // Problemas de Aplicación (21-30)
+            {
+                category: "Problemas de Aplicación",
+                question: "A las 7:00 de la mañana hace -5 °C en un pueblo. A lo largo de la mañana la temperatura sube 8 °C. ¿Qué temperatura hace ahora?",
+                options: [
+                    { text: "3 °C", isCorrect: true, rationale: "Partimos de -5 °C y subimos 8 °C: -5 + 8 = 3 °C." },
+                    { text: "-13 °C", isCorrect: false, rationale: "Restó 8 en vez de sumar porque la temperatura sube." },
+                    { text: "-3 °C", isCorrect: false, rationale: "Al sumar 8 a -5 se supera el cero y se llega a +3 °C." },
+                    { text: "13 °C", isCorrect: false, rationale: "Olvidó que la temperatura inicial era negativa (-5 °C)." }
+                ]
+            },
+            {
+                category: "Problemas de Aplicación",
+                question: "Un ascensor está en la planta -2 (segundo sótano). Sube 6 plantas y luego baja 3 plantas. ¿En qué planta se detiene?",
+                options: [
+                    { text: "Planta 1", isCorrect: true, rationale: "Posición inicial: -2. Sube 6 (+6) y baja 3 (-3): -2 + 6 - 3 = 1 (Planta 1)." },
+                    { text: "Planta 7", isCorrect: false, rationale: "Sumó todos los números sin restar la bajada ni partir de -2." },
+                    { text: "Planta -1", isCorrect: false, rationale: "Error al sumar -2 + 6 - 3." },
+                    { text: "Planta 5", isCorrect: false, rationale: "No tuvo en cuenta la planta inicial -2." }
+                ]
+            },
+            {
+                category: "Problemas de Aplicación",
+                question: "Un buceador se encuentra a -14 metros respecto al nivel del mar y desciende 9 metros más. ¿A qué profundidad está ahora?",
+                options: [
+                    { text: "-23 metros", isCorrect: true, rationale: "Descender 9 metros desde -14 m supone restar 9: -14 - 9 = -23 metros." },
+                    { text: "-5 metros", isCorrect: false, rationale: "Restó 9 en lugar de bajar más profundidad." },
+                    { text: "23 metros", isCorrect: false, rationale: "Al estar bajo el nivel del mar, la profundidad se expresa como -23 metros." },
+                    { text: "-14 metros", isCorrect: false, rationale: "No aplicó el nuevo descenso." }
+                ]
+            },
+            {
+                category: "Problemas de Aplicación",
+                question: "En la cuenta de ahorro de Mateo hay 90 €. Paga una entrada de 35 €, recibe 20 € de paga y gasta 50 € en un libro. ¿Cuánto dinero tiene al final?",
+                options: [
+                    { text: "25 €", isCorrect: true, rationale: "Saldo final: 90 - 35 + 20 - 50 = 55 + 20 - 50 = 75 - 50 = 25 €." },
+                    { text: "-25 €", isCorrect: false, rationale: "Los ingresos superan a los gastos, por lo que el saldo final es positivo (25 €)." },
+                    { text: "195 €", isCorrect: false, rationale: "Sumó todos los importes como si fueran ingresos." },
+                    { text: "45 €", isCorrect: false, rationale: "Error al restar los gastos." }
+                ]
+            },
+            {
+                category: "Problemas de Aplicación",
+                question: "Un historiador estudia un suceso ocurrido en el año 45 a.C. y otro en el año 15 d.C. ¿Cuántos años separan ambas fechas? (Usa -45 y +15, sin contar el año 0).",
+                options: [
+                    { text: "60 años", isCorrect: true, rationale: "La distancia entre -45 y +15 es 15 - (-45) = 15 + 45 = 60 años." },
+                    { text: "30 años", isCorrect: false, rationale: "Restó 45 - 15 en vez de sumar los tramos a ambos lados del cero." },
+                    { text: "-60 años", isCorrect: false, rationale: "El número de años transcurridos es una cantidad positiva (60 años)." },
+                    { text: "45 años", isCorrect: false, rationale: "No sumó los 15 años posteriores al nacimiento de Cristo." }
+                ]
+            },
+            {
+                category: "Problemas de Aplicación",
+                question: "En un juego de mesa, cada casilla de retroceso resta 4 puntos. Si un jugador retrocede 6 casillas, ¿cuántos puntos pierde en total?",
+                options: [
+                    { text: "-24 puntos", isCorrect: true, rationale: "6 retrocesos de -4 puntos equivalen a 6 · (-4) = -24 puntos." },
+                    { text: "24 puntos", isCorrect: false, rationale: "Perder puntos se representa con un número negativo (-24 puntos)." },
+                    { text: "-10 puntos", isCorrect: false, rationale: "Sumó 6 y 4 en lugar de multiplicar." },
+                    { text: "-2 puntos", isCorrect: false, rationale: "Restó 6 - 4 en vez de calcular el total de los 6 retrocesos." }
+                ]
+            },
+            {
+                category: "Problemas de Aplicación",
+                question: "Por la noche la temperatura bajó de 4 °C a -6 °C. ¿Cuántos grados descendió la temperatura?",
+                options: [
+                    { text: "10 °C", isCorrect: true, rationale: "De 4 °C a 0 °C baja 4 °C y de 0 °C a -6 °C baja 6 °C más: en total descendió 10 °C (|-6 - 4| = 10 °C)." },
+                    { text: "2 °C", isCorrect: false, rationale: "Calculó 6 - 4 en lugar de sumar el recorrido hasta 0 y hasta -6." },
+                    { text: "-2 °C", isCorrect: false, rationale: "Sumó 4 + (-6) = -2 en vez de hallar la variación de temperatura." },
+                    { text: "6 °C", isCorrect: false, rationale: "Solo contó los grados por debajo de cero." }
+                ]
+            },
+            {
+                category: "Problemas de Aplicación",
+                question: "Una cámara frigorífica está a -12 °C y baja 3 °C cada hora. ¿Qué temperatura marcará después de 4 horas?",
+                options: [
+                    { text: "-24 °C", isCorrect: true, rationale: "En 4 horas baja 4 · 3 = 12 °C. Temperatura final: -12 - 12 = -24 °C." },
+                    { text: "0 °C", isCorrect: false, rationale: "Sumó 12 °C a -12 °C en vez de seguir bajando." },
+                    { text: "-15 °C", isCorrect: false, rationale: "Solo bajó 3 °C (una hora) en lugar de 4 horas." },
+                    { text: "24 °C", isCorrect: false, rationale: "La temperatura sigue siendo bajo cero (-24 °C)." }
+                ]
+            },
+            {
+                category: "Problemas de Aplicación",
+                question: "En un concurso, cada respuesta correcta vale +5 puntos y cada respuesta incorrecta vale -2 puntos. Sofía acierta 4 preguntas y falla 3. ¿Qué puntuación obtiene?",
+                options: [
+                    { text: "14 puntos", isCorrect: true, rationale: "Aciertos: 4 · 5 = 20 puntos. Fallos: 3 · (-2) = -6 puntos. Total: 20 - 6 = 14 puntos." },
+                    { text: "26 puntos", isCorrect: false, rationale: "Sumó 6 puntos en vez de restarlos por los fallos." },
+                    { text: "20 puntos", isCorrect: false, rationale: "No descontó los puntos de las 3 preguntas falladas." },
+                    { text: "8 puntos", isCorrect: false, rationale: "Error al calcular los puntos de aciertos y fallos." }
+                ]
+            },
+            {
+                category: "Problemas de Aplicación",
+                question: "Un pozo tiene una profundidad de -28 metros. Si se excavan 7 metros más cada día durante 2 días, ¿a qué profundidad llegará?",
+                options: [
+                    { text: "-42 metros", isCorrect: true, rationale: "En 2 días se excavan 2 · (-7) = -14 metros. Profundidad final: -28 - 14 = -42 metros." },
+                    { text: "-14 metros", isCorrect: false, rationale: "Es lo excavado en los 2 días, pero falta sumar la profundidad inicial de -28 metros." },
+                    { text: "-35 metros", isCorrect: false, rationale: "Solo contó 1 día de excavación (-7 m) en lugar de 2 días." },
+                    { text: "42 metros", isCorrect: false, rationale: "Al tratarse de profundidad bajo tierra, el valor entero es -42 metros." }
+                ]
+            }
+        ];
+
+        // State variables
+        let studentName = "";
+        let shuffledQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let incorrectScore = 0;
+        let answersHistory = [];
+
+        // DOM Elements
+        const screenWelcome = document.getElementById('screen-welcome');
+        const screenQuiz = document.getElementById('screen-quiz');
+        const screenResults = document.getElementById('screen-results');
+        
+        const startForm = document.getElementById('start-form');
+        const studentNameInput = document.getElementById('student-name');
+        const headerName = document.getElementById('header-name');
+        function updateGlobalProgress() {
+            const d = answersHistory.length, t = rawQuestions.length, p = Math.round(d / t * 100);
+            document.getElementById('global-progress-text').textContent = d + ' de ' + t + ' preguntas respondidas';
+            document.getElementById('global-progress-pct').textContent = p + '%';
+            document.getElementById('global-progress-bar').style.width = p + '%';
+            document.getElementById('global-progress').setAttribute('aria-valuenow', String(p));
+        }
+        headerName.addEventListener('input', () => { studentName = headerName.value.trim(); studentNameInput.value = headerName.value; });
+        studentNameInput.addEventListener('input', () => { headerName.value = studentNameInput.value; });
+        updateGlobalProgress();
+
+        const questionProgressText = document.getElementById('question-progress-text');
+        const progressPercent = document.getElementById('progress-percent');
+        const progressBar = document.getElementById('progress-bar');
+        const correctCountEl = document.getElementById('correct-count');
+        const incorrectCountEl = document.getElementById('incorrect-count');
+
+        const questionCategory = document.getElementById('question-category');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackContainer = document.getElementById('feedback-container');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackText = document.getElementById('feedback-text');
+        const nextBtn = document.getElementById('next-btn');
+
+        // Helper: Shuffle Array (Fisher-Yates)
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Handle Start Quiz
+        startForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            studentName = studentNameInput.value.trim();
+            if (!studentName) return;
+
+            // Update badge UI
+            headerName.value = studentName;
+
+            // Shuffle options for each question AND shuffle questions order
+            shuffledQuestions = shuffleArray(rawQuestions).map(q => {
+                return {
+                    ...q,
+                    options: shuffleArray(q.options)
+                };
+            });
+
+            // Reset state
+            currentQuestionIndex = 0;
+            score = 0;
+            incorrectScore = 0;
+            answersHistory = [];
+
+            updateGlobalProgress();
+            // Switch Screen
+            screenWelcome.classList.add('hidden');
+            screenQuiz.classList.remove('hidden');
+
+            renderQuestion();
+        });
+
+        // Render Current Question
+        function renderQuestion() {
+            const q = shuffledQuestions[currentQuestionIndex];
+
+            // Update progress header
+            const currentNum = currentQuestionIndex + 1;
+            const total = shuffledQuestions.length;
+            const pct = Math.round((currentNum / total) * 100);
+
+            questionProgressText.textContent = `Pregunta ${currentNum} de ${total}`;
+            progressPercent.textContent = `${pct}%`;
+            progressBar.style.width = `${pct}%`;
+            correctCountEl.textContent = score;
+            incorrectCountEl.textContent = incorrectScore;
+
+            // Reset UI states
+            feedbackContainer.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            optionsContainer.innerHTML = '';
+
+            // Inject Question Info
+            questionCategory.textContent = q.category;
+            questionText.textContent = q.question;
+
+            // Render Option Buttons
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full text-left p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 font-medium text-slate-700 flex items-start gap-3 transition";
+                
+                const letter = String.fromCharCode(65 + idx); // A, B, C, D
+                btn.innerHTML = `
+                    <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">${letter}</span>
+                    <span class="flex-grow">${opt.text}</span>
+                `;
+
+                btn.onclick = () => selectOption(btn, opt, q);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        // Handle Option Selection
+        function selectOption(selectedBtn, selectedOption, question) {
+            // Disable all option buttons
+            const allBtns = optionsContainer.querySelectorAll('button');
+            allBtns.forEach(btn => btn.disabled = true);
+
+            const isCorrect = selectedOption.isCorrect;
+
+            // Track history
+            answersHistory.push({
+                category: question.category,
+                isCorrect: isCorrect,
+                question: question.question,
+                chosen: selectedOption.text,
+                correct: question.options.find(o => o.isCorrect).text
+            });
+
+            if (isCorrect) {
+                score++;
+                selectedBtn.classList.remove('bg-slate-50', 'hover:bg-indigo-50', 'border-slate-200');
+                selectedBtn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+                
+                feedbackContainer.className = "p-4 rounded-xl text-sm leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-800";
+                feedbackTitle.textContent = "¡Correcto!";
+            } else {
+                incorrectScore++;
+                selectedBtn.classList.remove('bg-slate-50', 'hover:bg-indigo-50', 'border-slate-200');
+                selectedBtn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+
+                // Highlight correct button
+                question.options.forEach((opt, idx) => {
+                    if (opt.isCorrect) {
+                        allBtns[idx].classList.remove('bg-slate-50', 'border-slate-200');
+                        allBtns[idx].classList.add('bg-emerald-50', 'border-emerald-400');
+                    }
+                });
+
+                feedbackContainer.className = "p-4 rounded-xl text-sm leading-relaxed bg-rose-50 border border-rose-200 text-rose-800";
+                feedbackTitle.textContent = "Incorrecto";
+            }
+
+            feedbackText.textContent = selectedOption.rationale;
+            feedbackContainer.classList.remove('hidden');
+
+            updateGlobalProgress();
+            // Update live counters
+            correctCountEl.textContent = score;
+            incorrectCountEl.textContent = incorrectScore;
+
+            // Show Next Button
+            nextBtn.classList.remove('hidden');
+        }
+
+        // Next Question Handler
+        nextBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < shuffledQuestions.length) {
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        // Show Final Results
+        function showResults() {
+            screenQuiz.classList.add('hidden');
+            screenResults.classList.remove('hidden');
+
+            const total = shuffledQuestions.length;
+            const mark = ((score / total) * 10).toFixed(1);
+            const percentage = Math.round((score / total) * 100);
+
+            document.getElementById('report-student-name').textContent = `Alumno/a: ${studentName}`;
+            document.getElementById('report-date').textContent = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+            
+            document.getElementById('final-score').textContent = `${mark} / 10`;
+            document.getElementById('report-correct').textContent = `${score} / ${total}`;
+            document.getElementById('report-percentage').textContent = `${percentage}%`;
+
+            // Badge & Styling based on performance
+            const badgeIcon = document.getElementById('badge-icon');
+            if (mark >= 5) {
+                badgeIcon.className = "w-20 h-20 mx-auto rounded-full flex items-center justify-center bg-emerald-100 text-emerald-600";
+                badgeIcon.innerHTML = `<svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            } else {
+                badgeIcon.className = "w-20 h-20 mx-auto rounded-full flex items-center justify-center bg-rose-100 text-rose-600";
+                badgeIcon.innerHTML = `<svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            }
+
+            // Category Breakdown
+            const categories = ["Conceptos", "Operaciones Combinadas", "Problemas de Aplicación"];
+            const breakdownContainer = document.getElementById('category-breakdown');
+            breakdownContainer.innerHTML = '';
+
+            categories.forEach(cat => {
+                const catItems = answersHistory.filter(h => h.category === cat);
+                const catCorrect = catItems.filter(h => h.isCorrect).length;
+                const catTotal = catItems.length;
+                const catPct = catTotal > 0 ? Math.round((catCorrect / catTotal) * 100) : 0;
+
+                const div = document.createElement('div');
+                div.className = "flex justify-between items-center bg-slate-100 px-3 py-2 rounded-lg text-sm";
+                div.innerHTML = `
+                    <span class="font-medium text-slate-700">${cat}</span>
+                    <span class="font-bold ${catPct >= 50 ? 'text-emerald-600' : 'text-rose-600'}">${catCorrect}/${catTotal} (${catPct}%)</span>
+                `;
+                breakdownContainer.appendChild(div);
+            });
+        }
+
+        // Informe PDF: se puede descargar desde cualquier vista
+        function toast(msg) {
+            let t = document.getElementById('toast');
+            if (!t) {
+                t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status');
+                t.className = 'fixed left-1/2 -translate-x-1/2 bottom-6 bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-lg z-50 max-w-[90%]';
+                document.body.appendChild(t);
+            }
+            t.textContent = msg; t.classList.remove('hidden');
+            clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.add('hidden'), 3500);
+        }
+        function pdfSafe(t) {
+            const sup = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+            return String(t).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => '^' + [...m].map(c => sup.indexOf(c)).join(''))
+                .replace(/√/g, 'raíz de ').replace(/€/g, ' EUR').replace(/−/g, '-')
+                .replace(/[^\x09\x0A\x20-\x7E\u00A0-\u00FF]/g, '?');
+        }
+        async function generatePDF() {
+            if (!window.jspdf) { toast('No se pudo cargar el generador de PDF. Comprueba tu conexión e inténtalo de nuevo.'); return; }
+            const name = studentName || studentNameInput.value.trim() || 'Sin nombre';
+            const total = rawQuestions.length, done = answersHistory.length, ok = score;
+            const mark = (ok / total * 10).toFixed(1).replace('.', ',');
+            const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+            const M = 16, W = 210; let y = 0;
+            const need = h => { if (y + h > 282) { doc.addPage(); y = 18; } };
+            const line = (t, size, bold, color, lh) => {
+                doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(size); doc.setTextColor(...(color || [30, 41, 59]));
+                doc.splitTextToSize(pdfSafe(t), W - 2 * M).forEach(l => { need(lh); doc.text(l, M, y); y += lh; });
+            };
+            doc.setFillColor(67, 56, 202); doc.rect(0, 0, W, 28, 'F');
+            doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(18); doc.text('Números Enteros - 1º ESO', M, 13);
+            doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+            doc.text(done < total ? 'Informe de progreso (cuestionario sin terminar)' : 'Informe final de resultados', M, 21);
+            y = 40;
+            line('Alumno/a: ' + name, 12, true, null, 7);
+            line('Fecha: ' + new Date().toLocaleString('es-ES'), 10, false, null, 6);
+            line('Preguntas respondidas: ' + done + ' de ' + total, 10, false, null, 6);
+            y += 2;
+            line('Aciertos: ' + ok + '   Fallos: ' + (done - ok) + '   Nota' + (done < total ? ' provisional' : '') + ': ' + mark + ' / 10 (sobre ' + total + ' preguntas)', 11, true, [67, 56, 202], 8);
+            if (done === 0) line('Todavía no se ha respondido ninguna pregunta.', 10, false, [100, 116, 139], 6);
+            y += 4; line('Rendimiento por bloques', 12, true, null, 7);
+            ['Conceptos', 'Operaciones Combinadas', 'Problemas de Aplicación'].forEach(cat => {
+                const items = answersHistory.filter(a => a.category === cat), c = items.filter(a => a.isCorrect).length;
+                const tot = rawQuestions.filter(q => q.category === cat).length;
+                line(cat + ': ' + c + ' aciertos de ' + items.length + ' respondidas (' + tot + ' preguntas en el bloque)', 10, false, null, 6);
+            });
+            if (done > 0) {
+                y += 4; line('Detalle de respuestas', 12, true, null, 7);
+                answersHistory.forEach((a, i) => {
+                    need(16);
+                    line((i + 1) + '. ' + a.question, 9.5, true, null, 4.6);
+                    line((a.isCorrect ? 'Correcta: ' : 'Respondió: ') + a.chosen, 9, false, a.isCorrect ? [4, 120, 87] : [190, 18, 60], 4.4);
+                    if (!a.isCorrect) line('Respuesta correcta: ' + a.correct, 9, false, [4, 120, 87], 4.4);
+                    y += 2;
+                });
+            }
+            const n = doc.getNumberOfPages();
+            for (let p = 1; p <= n; p++) {
+                doc.setPage(p); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(120, 130, 160);
+                doc.text(pdfSafe('Números Enteros 1º ESO - ' + name), M, 291); doc.text('Página ' + p + ' de ' + n, W - M - 22, 291);
+            }
+            const buf = doc.output('arraybuffer');
+            const fname = 'informe_numeros_enteros_' + (name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'alumno') + '.pdf';
+            let dl = null;
+            try { dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) { dl = null; }
+            if (dl) {
+                try { await dl.save({ filename: fname, data: buf.slice(0) }); toast('Informe guardado.'); return; }
+                catch (err) { if (err && err.code === 'declined') { toast('Descarga cancelada.'); return; } }
+            }
+            try {
+                const u = URL.createObjectURL(new Blob([buf], { type: 'application/pdf' })), a = document.createElement('a');
+                a.href = u; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(u), 8000); toast('Informe generado.');
+            } catch (e2) { toast('No se pudo descargar el PDF en este entorno.'); }
+        }
+
+        // Restart Quiz
+        function restartQuiz() {
+            screenResults.classList.add('hidden');
+            screenWelcome.classList.remove('hidden');
+            studentNameInput.value = '';
+            headerName.value = '';
+            studentName = ''; answersHistory = []; score = 0; incorrectScore = 0;
+            updateGlobalProgress();
+        }
+    </script>
+</body>
+</html>
